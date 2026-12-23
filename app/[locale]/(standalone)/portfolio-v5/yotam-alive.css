@@ -61,7 +61,7 @@
 .alive-chat-heading h2 {
   margin: clamp(14px,2.3vw,34px) 0 12px; max-width: 500px;
   font-size: clamp(36px,4.2vw,70px); font-weight: 660;
-  letter-spacing: -.075em; line-height: .94;
+  letter-spacing: -.075em; line-height: .94; color: #f3f0fb;
 }
 .alive-chat-heading h2 span { color: #b0a1fc; }
 .alive-chat-heading p { color: #c7c3d7; font-size: 13px; line-height: 1.7; }

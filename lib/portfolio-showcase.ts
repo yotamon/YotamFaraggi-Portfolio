@@ -325,7 +325,7 @@ const projects: LocalizedProject[] = [
       highlights: ['Normalized multi-document review cases', 'Explicit exceptions and traceable findings', 'Repeatable report-ready verification workflow'],
     },
     he: {
-      descriptor: 'Document intelligence',
+      descriptor: 'בינת מסמכים',
       status: 'מוצר founder-led',
       summary: 'פלטפורמת בדיקה ואימות מסמכים להפקדות פנסיה ושכר, שהופכת עבודה רגישה ורבת מסמכים לתהליך מובנה, עקבי וניתן לחזרה.',
       audience: 'לצוותי כספים, שכר ותפעול שצריכים לבדוק מסמכי הפקדות באופן עקבי, להסביר ממצאים בצורה ברורה ולהפיק דוח שימושי.',
@@ -482,7 +482,7 @@ const projects: LocalizedProject[] = [
       highlights: ['Lead and store-analysis funnels', 'Proposals, payments and client workflows', 'Client portal, automation and studio operations'],
     },
     he: {
-      descriptor: 'Commerce + product engineering',
+      descriptor: 'מסחר + הנדסת מוצר',
       status: 'מוצר פעיל',
       summary: 'הפלטפורמה התפעולית מאחורי סטודיו ה-web וה-commerce שהקמתי יחד עם שותפה, שמחברת אתר ציבורי, יצירת לידים, הצעות עבודה, תהליכי לקוח, אוטומציות וכלים פנימיים.',
       audience: 'ללקוחות שרוכשים עבודת מוצר דיגיטלית ולצוות הסטודיו שמנהל acquisition, הצעות, delivery וקשר מתמשך.',
