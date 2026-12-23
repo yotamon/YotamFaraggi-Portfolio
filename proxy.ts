@@ -27,7 +27,7 @@ export function proxy(request: NextRequest) {
   if (unbased === '/de' || unbased.startsWith('/de/')) {
     const rest = unbased.slice(3) || '/';
     const target = request.nextUrl.clone();
-    target.pathname = `${basePath}/en${rest === '/' ? '/yotam' : rest}`;
+    target.pathname = `${basePath}${rest}`;
     return NextResponse.redirect(target, 307);
   }
 

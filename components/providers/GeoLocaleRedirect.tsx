@@ -16,7 +16,7 @@ export function isExplicitLocalePath(pathname: string) {
 }
 
 export function isExplicitCvPath(pathname: string) {
-  return pathname === '/cv' || pathname === '/yotam' || /^\/(en|he)\/(?:cv|yotam)(?:\/|$)/.test(pathname);
+  return pathname === '/cv' || /^\/(?:he\/)?(?:cv|work|experience|about|contact)(?:\/|$)/.test(pathname) || pathname === '/' || pathname === '/he';
 }
 
 /**

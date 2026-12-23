@@ -21,12 +21,11 @@ const portfolioPathnames = [
   '/portfolio-v5/experience',
   '/portfolio-v5/about',
   '/portfolio-v5/contact',
-  '/yotam',
-  '/yotam/work',
-  '/yotam/work/[slug]',
-  '/yotam/experience',
-  '/yotam/about',
-  '/yotam/contact',
+  '/work',
+  '/work/[slug]',
+  '/experience',
+  '/about',
+  '/contact',
   '/portfolio/[slug]',
 ] as const;
 

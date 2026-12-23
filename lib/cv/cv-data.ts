@@ -219,8 +219,8 @@ export function buildCVData(cv: RawCVMessages): CVData {
       portfolioLabel: cv.portfolioLink,
       linkedinUrl: 'https://linkedin.com/in/yotam-faraggi',
       githubUrl: 'https://github.com/yotamon',
-      portfolioUrl: `${siteUrl}/en/yotam`,
-      portfolioDisplayUrl: `${siteDisplayHost}/en/yotam`,
+      portfolioUrl: siteUrl,
+      portfolioDisplayUrl: siteDisplayHost,
     },
     labels: {
       saveAsPdf: cv.saveAsPdf,

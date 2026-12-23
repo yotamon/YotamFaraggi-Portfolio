@@ -47,6 +47,22 @@ const nextConfig = {
   },
   poweredByHeader: false,
 
+  // Clean canonical URLs (2026-12-23): no /yotam segment, English
+  // unprefixed, Hebrew under /he. Legacy paths redirect permanently.
+  async redirects() {
+    return [
+      { source: '/yotam', destination: '/', permanent: true },
+      { source: '/yotam/:path*', destination: '/:path*', permanent: true },
+      { source: '/en/yotam', destination: '/', permanent: true },
+      { source: '/en/yotam/:path*', destination: '/:path*', permanent: true },
+      { source: '/he/yotam', destination: '/he', permanent: true },
+      { source: '/he/yotam/:path*', destination: '/he/:path*', permanent: true },
+      { source: '/en/portfolio/:slug', destination: '/work/:slug', permanent: true },
+      { source: '/he/portfolio/:slug', destination: '/he/work/:slug', permanent: true },
+      { source: '/portfolio/:slug', destination: '/work/:slug', permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

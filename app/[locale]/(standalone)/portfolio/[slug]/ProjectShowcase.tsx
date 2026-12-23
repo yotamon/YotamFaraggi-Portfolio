@@ -206,8 +206,8 @@ function EngineeringDecisions({
 }
 
 function SharedHeader({ project, locale, isHebrew }: { project: PortfolioShowcaseProject; locale: string; isHebrew: boolean }) {
-  const portfolioHref = `/${locale}/yotam/work`;
-  const cvHref = `/${locale}/yotam/experience`;
+  const portfolioHref = `${locale === 'he' ? '/he' : ''}/work`;
+  const cvHref = `${locale === 'he' ? '/he' : ''}/experience`;
 
   return (
     <header className="absolute inset-x-0 top-0 z-40 px-5 py-5 text-white sm:px-8 sm:py-7 lg:px-12">
@@ -1059,7 +1059,7 @@ export default function ProjectShowcase({ project, nextProject, locale, projectB
   const [activeMedia, setActiveMedia] = useState<ShowcaseMedia | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
-  const portfolioHref = `/${locale}/yotam/work`;
+  const portfolioHref = `${locale === 'he' ? '/he' : ''}/work`;
 
   useEffect(() => {
     if (!activeMedia) return;

@@ -23,7 +23,7 @@ export async function generateMetadata({
   const description = isHebrew
     ? 'פרופיל מקצועי של יותם פרג׳י, Senior Product Engineer בברלין עם 10+ שנות ניסיון בתוכנה לפרודקשן, Full-Stack, מסחר, APIs, אינטגרציות, cloud ומוצר.'
     : 'Professional profile of Yotam Faraggi, a Berlin-based Senior Product Engineer with 10+ years in production software across full-stack products, commerce, APIs, integrations, cloud and product engineering.';
-  const canonicalUrl = `${siteUrl}/${locale}/yotam`;
+  const canonicalUrl = `${siteUrl}${locale === 'he' ? '/he' : ''}`;
 
   return {
     title: {
@@ -35,9 +35,9 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        en: `${siteUrl}/en/yotam`,
-        he: `${siteUrl}/he/yotam`,
-        'x-default': `${siteUrl}/en/yotam`,
+        en: siteUrl,
+        he: `${siteUrl}/he`,
+        'x-default': siteUrl,
       },
     },
     openGraph: {

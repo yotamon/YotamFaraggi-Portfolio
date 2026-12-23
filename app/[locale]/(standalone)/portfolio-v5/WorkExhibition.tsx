@@ -16,7 +16,7 @@ const editorialCopy: Record<string, { en: string; he: string }> = {
 
 function Exhibit({ project, locale, featured }: { project: PortfolioShowcaseProject; locale: Props['locale']; featured: boolean }) {
   const he = locale === 'he';
-  const href = '/' + locale + '/yotam/work/' + project.slug;
+  const href = (locale === 'he' ? '/he' : '') + '/work/' + project.slug;
   const companion = project.slug === 'wakemyway' ? project.gallery[2]
     : project.slug === 'pileheads' ? project.gallery[1]
     : undefined;
@@ -88,7 +88,7 @@ export default function WorkExhibition({ projects, locale }: Props) {
       </section>
       <section className="work-exhibition-contact">
         <p>{he ? 'רוצה לדעת איך אני חושב ועובד?' : 'Curious how I think and work?'}</p>
-        <a href={withBasePath('/' + locale + '/yotam/contact')}>{he ? 'בואו נדבר.' : "Let's talk."} <ArrowUpRight size={32} aria-hidden="true" /></a>
+        <a href={withBasePath((locale === 'he' ? '/he' : '') + '/contact')}>{he ? 'בואו נדבר.' : "Let's talk."} <ArrowUpRight size={32} aria-hidden="true" /></a>
       </section>
     </div>
   );

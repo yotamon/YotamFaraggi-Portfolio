@@ -4,7 +4,7 @@ import { appLocales, pathnames } from './pathnames';
 export const routing = defineRouting({
   locales: appLocales,
   defaultLocale: 'en',
-  localePrefix: 'always',
+  localePrefix: 'as-needed',
   pathnames,
 });
 

@@ -78,7 +78,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
     creator: {
       '@type': 'Person',
       name: 'Yotam Faraggi',
-      url: `${siteUrl}/${validLocale}/yotam`,
+      url: `${siteUrl}${validLocale === 'he' ? '/he' : ''}`,
     },
     applicationCategory: project.descriptor,
     sameAs: [project.liveUrl, project.repositoryUrl].filter(Boolean),

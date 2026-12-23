@@ -3,8 +3,8 @@ import type { CVExperienceKey } from './cv-data';
 
 export const CV_PROFILE_IMAGE = '/images/yotam-programmer.png';
 
-export const CV_LIVE_CV_URL = `${siteUrl}/en/yotam`;
-export const CV_LIVE_CV_DISPLAY = `${siteDisplayHost}/en/yotam`;
+export const CV_LIVE_CV_URL = siteUrl;
+export const CV_LIVE_CV_DISPLAY = siteDisplayHost;
 
 export const companyLogos: Partial<Record<CVExperienceKey, string>> = {
   cartshift: '/images/cv/cart_shift_logo.jpg',

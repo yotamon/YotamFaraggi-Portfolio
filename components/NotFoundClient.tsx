@@ -93,7 +93,7 @@ export default function NotClient() {
             {t('notFound.goBack')}
           </button>
           <Link
-            href="/en/yotam"
+            href="/"
             className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl font-bold text-white hover:from-blue-500 hover:to-indigo-500 transition-all shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 hover:-translate-y-0.5"
           >
             <HomeIcon size={18} className="group-hover:scale-110 transition-transform" />
@@ -110,7 +110,7 @@ export default function NotClient() {
         >
           {t('notFound.needHelp')}{' '}
           <Link
-            href="/en/yotam/contact"
+            href="/contact"
             className="text-blue-600 hover:text-blue-500 dark:text-blue-400 font-bold hover:underline underline-offset-2 transition-colors"
           >
             {t('notFound.contactTeam')}
@@ -125,19 +125,19 @@ export default function NotClient() {
           className="flex flex-wrap justify-center gap-3 pt-4"
         >
           <Link
-            href="/en/yotam/work"
+            href="/work"
             className="px-4 py-2 rounded-xl bg-surface-100 dark:bg-surface-800/50 text-sm font-medium text-surface-600 dark:text-surface-400 hover:bg-surface-200 dark:hover:bg-surface-800 hover:text-surface-900 dark:hover:text-white transition-all"
           >
             Work
           </Link>
           <Link
-            href="/en/yotam/experience"
+            href="/experience"
             className="px-4 py-2 rounded-xl bg-surface-100 dark:bg-surface-800/50 text-sm font-medium text-surface-600 dark:text-surface-400 hover:bg-surface-200 dark:hover:bg-surface-800 hover:text-surface-900 dark:hover:text-white transition-all"
           >
             Experience
           </Link>
           <Link
-            href="/en/yotam/about"
+            href="/about"
             className="px-4 py-2 rounded-xl bg-surface-100 dark:bg-surface-800/50 text-sm font-medium text-surface-600 dark:text-surface-400 hover:bg-surface-200 dark:hover:bg-surface-800 hover:text-surface-900 dark:hover:text-white transition-all"
           >
             About

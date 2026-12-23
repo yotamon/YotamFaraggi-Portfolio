@@ -18,11 +18,11 @@ export default function V5Navigation({ locale, section, motionPaused = false, on
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const homeHref = '/' + locale + '/yotam';
+  const homeHref = locale === 'he' ? '/he' : '';
   const otherLocale = isHebrew ? 'en' : 'he';
-  const languageHref = '/' + otherLocale + '/yotam' + (section ? '/' + section : '');
+  const languageHref = (otherLocale === 'he' ? '/he' : '') + (section ? '/' + section : '/');
   const navigation = [
-    { label: t.home, href: homeHref, number: '01' },
+    { label: t.home, href: homeHref || '/', number: '01' },
     { label: t.work, href: homeHref + '/work', number: '02' },
     { label: t.experience, href: homeHref + '/experience', number: '03' },
     { label: t.about, href: homeHref + '/about', number: '04' },
@@ -51,7 +51,7 @@ export default function V5Navigation({ locale, section, motionPaused = false, on
   return (
     <>
       <header className="v5-header">
-        <Link className="v5-brand" href={homeHref} prefetch={false}
+        <Link className="v5-brand" href={homeHref || '/'} prefetch={false}
           aria-label={isHebrew ? 'יותם פרג׳י - ראשי' : 'Yotam Faraggi - Home'}
           aria-current={section ? undefined : 'page'}>
           <span className="v5-brand-mark" aria-hidden="true">yf<span>✳</span></span>

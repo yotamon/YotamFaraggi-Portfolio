@@ -10,7 +10,7 @@ type Props = { locale: PortfolioV5Locale; kind: Kind; email: string };
 export default function PortfolioV5Detail({ locale, kind, email }: Props) {
   const t = translations[locale];
   const isHebrew = locale === 'he';
-  const homeHref = '/' + locale + '/yotam';
+  const homeHref = locale === 'he' ? '/he' : '';
   const projects = kind === 'work' ? getPortfolioShowcases(locale) : [];
 
   return (
@@ -83,13 +83,13 @@ export default function PortfolioV5Detail({ locale, kind, email }: Props) {
             <div className="v5-contact-links">
               <a href="https://www.linkedin.com/in/yotam-faraggi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://github.com/yotamon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href={homeHref}>{t.home} ↗</a>
+              <a href={homeHref || '/'}>{t.home} ↗</a>
             </div>
           </section>
         )}
       </div>
       <footer className="v5-subpage-footer v5-shell">
-        <a href={homeHref}>YF<span>✳</span></a>
+        <a href={homeHref || '/'}>YF<span>✳</span></a>
         <span>© {new Date().getFullYear()} · {t.copyright}</span>
         <a href={homeHref + '/contact'}>{isHebrew ? 'לדבר איתי' : 'Get in touch'} ↗</a>
       </footer>

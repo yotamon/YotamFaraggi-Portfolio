@@ -16,7 +16,7 @@ type Props = { locale: 'en' | 'he' };
 export default function PortfolioV5({ locale }: Props) {
   const [paused, setPaused] = useState(false);
   const he = locale === 'he';
-  const home = '/' + locale + '/yotam';
+  const home = locale === 'he' ? '/he' : '';
   const projects = getPortfolioShowcases(locale);
   const labels = he
     ? {

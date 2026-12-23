@@ -6,5 +6,5 @@ type Props = {
 
 export default async function PortfolioPage({ params }: Props) {
   const { locale } = await params;
-  permanentRedirect(`/${locale}/yotam#work`);
+  permanentRedirect((locale === 'he' ? '/he' : '') + '/work');
 }

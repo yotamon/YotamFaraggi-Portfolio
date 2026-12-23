@@ -19,7 +19,7 @@ export default function CVV3() {
   const projects = useMemo(() => getPortfolioShowcases(locale), [locale]);
   const reduceMotion = useReducedMotion();
   const isHebrew = locale === 'he';
-  const profileHref = `/${locale}/yotam`;
+  const profileHref = `${locale === 'he' ? '/he' : '/'}`;
   const pdfHref = `/${locale}/cv/render?variant=default`;
 
   const copy = isHebrew

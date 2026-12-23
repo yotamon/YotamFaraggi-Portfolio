@@ -540,7 +540,7 @@ export default function AliveExperience({ locale, projects }: Props) {
                   <div>{active?.technologies.slice(0, 7).map(tech => <span key={tech}>{tech}</span>)}</div>
                 </div>
               )}
-              <Link className="alive-case-link" href={`/${locale}/yotam/work/${active?.slug}`}>
+              <Link className="alive-case-link" href={`${locale === 'he' ? '/he' : ''}/work/${active?.slug}`}>
                 {t.caseStudy}<ArrowUpRight size={18}/>
               </Link>
               <div className="alive-project-rail">

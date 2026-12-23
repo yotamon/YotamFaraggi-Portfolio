@@ -8,14 +8,14 @@ const locales = ['en', 'he'] as const;
 
 function localized(path: string, priority: number): MetadataRoute.Sitemap {
   return locales.map(locale => ({
-    url: `${siteUrl}/${locale}${path}`,
+    url: `${siteUrl}${locale === 'he' ? '/he' : ''}${path}`,
     changeFrequency: 'monthly' as const,
     priority,
     alternates: {
       languages: {
-        en: `${siteUrl}/en${path}`,
+        en: `${siteUrl}${path}`,
         he: `${siteUrl}/he${path}`,
-        'x-default': `${siteUrl}/en${path}`,
+        'x-default': `${siteUrl}${path}`,
       },
     },
   }));
@@ -24,11 +24,11 @@ function localized(path: string, priority: number): MetadataRoute.Sitemap {
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = getPortfolioShowcases('en');
   return [
-    ...localized('/yotam', 1),
-    ...localized('/yotam/work', 0.9),
-    ...localized('/yotam/experience', 0.9),
-    ...localized('/yotam/about', 0.8),
-    ...localized('/yotam/contact', 0.8),
-    ...projects.flatMap(project => localized(`/yotam/work/${project.slug}`, 0.8)),
+    ...localized('', 1),
+    ...localized('/work', 0.9),
+    ...localized('/experience', 0.9),
+    ...localized('/about', 0.8),
+    ...localized('/contact', 0.8),
+    ...projects.flatMap(project => localized(`/work/${project.slug}`, 0.8)),
   ];
 }

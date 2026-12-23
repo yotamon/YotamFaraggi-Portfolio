@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import FeaturedShowcase from '@/app/[locale]/(standalone)/yotam/FeaturedShowcase';
+import FeaturedShowcase from '@/app/[locale]/(standalone)/FeaturedShowcase';
 import { getPortfolioShowcases } from '@/lib/portfolio-showcase';
 
 const project = getPortfolioShowcases('en').find(item => item.slug === 'starlinker')!;
@@ -46,7 +46,7 @@ describe('featured portfolio case study', () => {
 
   it('protects dark text contrast and a visual-first mobile layout from theme styles', () => {
     const css = readFileSync(
-      resolve(process.cwd(), 'app/[locale]/(standalone)/yotam/yotam-profile.css'),
+      resolve(process.cwd(), 'app/[locale]/(standalone)/yotam-profile.css'),
       'utf8'
     );
     expect(css).toMatch(/\.yotam-portfolio \.yotam-featured-title\s*\{[^}]*color: #1d1d1f !important/s);

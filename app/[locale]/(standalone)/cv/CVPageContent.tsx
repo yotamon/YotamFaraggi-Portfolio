@@ -1099,7 +1099,7 @@ export default function CVPageContent() {
               {cv.portfolio.clients.description}
             </p>
             <Link
-              href="/en/yotam/work"
+              href="/work"
               onClick={() => trackCTAClick('client_case_studies', 'cv_portfolio_work')}
               className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-white/90"
             >
