@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": ".next/tsconfig.build.tsbuildinfo"
+  },
+  "exclude": [
+    "node_modules",
+    "tests",
+    "scripts",
+    "eslint-plugins"
+  ]
+}

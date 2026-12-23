@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "ראשי",
+    "freeAudit": "בדיקה חינם",
+    "about": "אודות",
+    "services": "שירותים",
+    "blog": "בלוג",
+    "contact": "צור קשר",
+    "work": "עבודות",
+    "pricing": "מחירים",
+    "maintenance": "תחזוקה",
+    "industries": "תעשיות",
+    "company": "חברה",
+    "login": "התחברות",
+    "portal": "פורטל",
+    "settings": "הגדרות",
+    "tools": "כלים",
+    "clientPortal": "פורטל לקוחות"
+  },
+  "floatingActions": {
+    "bookCall": "קבעו פגישה",
+    "whatsapp": "וואטסאפ",
+    "whatsappMessage": "שלום! אשמח לשמוע פרטים נוספים.",
+    "openContact": "פתח אפשרויות יצירת קשר"
+  },
+  "errorBoundary": {
+    "title": "משהו השתבש",
+    "description": "נתקלנו בשגיאה לא צפויה. נא לנסות לרענן את העמוד.",
+    "details": "פרטי שגיאה",
+    "tryAgain": "נסה שוב",
+    "refresh": "רענן עמוד"
+  },
+  "common": {
+    "learnMore": "למדו עוד",
+    "contactUs": "דברו איתנו",
+    "getStarted": "התחילו",
+    "viewWork": "לטינג עבודות",
+    "hidden": "מוסתר",
+    "dismiss": "סגור",
+    "cookieConsent": {
+      "message": "אנו משתמשים בקובצי Cookie כדי לשפר את חוויית הגלישה ולנתח את השימוש באתר.",
+      "accept": "אישור",
+      "decline": "דחייה",
+      "learnMore": "למידע נוסף",
+      "settings": "הגדרות קובצי Cookie"
+    }
+  },
+  "navigation": {
+    "home": "ראשי",
+    "solutions": "פתרונות",
+    "wordpress": "פתרונות וורדפרס",
+    "shopify": "פתרונות שופיפיי",
+    "clientPortal": "פורטל לקוחות",
+    "about": "אודות",
+    "contact": "צור קשר",
+    "blog": "בלוג",
+    "blogPost": "פוסט בבלוג"
+  },
+  "faq": {
+    "collapseAll": "כווץ הכל",
+    "expandAll": "הרחב הכל"
+  },
+  "seo": {
+    "clientPortalH1": "פורטל לקוחות לניהול פרויקטים | שקיפות ומהירות"
+  },
+  "notFound": {
+    "title": "דף לא נמצא",
+    "description": "הדף שאתה מחפש לא קיים או אולי הועבר.",
+    "goBack": "חזור אחורה",
+    "goHome": "עבור לעמוד הבית",
+    "portalLogin": "התחברות לפורטל",
+    "needHelp": "צריך עזרה?",
+    "contactTeam": "צור קשר עם הצוות"
+  },
+  "stickyCta": {
+    "text": "Book a Call",
+    "textHe": "קבעו שיחה"
+  },
+  "exitIntent": {
+    "heading": "רגע לפני שעוזבים...",
+    "subheading": "תנו לנו לעזור לכם לקחת את העסק צעד אחד קדימה",
+    "feature1Title": "ניתוח מעמיק של החנות",
+    "feature1Description": "נבדוק את ביצועי החנות שלכם ונזהה הזדמנויות צמיחה שלא ידעתם שקיימות.",
+    "feature2Title": "ייעוץ מומחים",
+    "feature2Description": "נעבוד יחד לשיפור החנות, אופטימיזציה של ההמרות והגדלת המכירות.",
+    "description": "נשמח לשמוע על הפרויקט שלכם ולהבין איך אנחנו יכולים לעזור להצליח.",
+    "learnMore": "קראו עוד על השירותים שלנו",
+    "cta": "הריצו ניתוח חנות חינם",
+    "secondaryCta": "קבעו שיחה במקום"
+  }
+}

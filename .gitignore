@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+build_out/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+# Generated at build time by scripts/build-public-cv.ts (prebuild)
+public/cv/*.pdf

@@ -1,0 +1,8 @@
+{
+  "portal": {
+    "toast": {
+      "cvPdfReady": "קובץ ה-CV מוכן",
+      "cvPdfFailed": "יצירת קובץ ה-CV נכשלה"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "home": "Home",
+    "freeAudit": "Free Audit",
+    "about": "About",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact",
+    "work": "Work",
+    "pricing": "Pricing",
+    "maintenance": "Maintenance",
+    "industries": "Industries",
+    "company": "Company",
+    "login": "Login",
+    "portal": "Portal",
+    "settings": "Settings",
+    "tools": "Tools",
+    "clientPortal": "Client Portal"
+  },
+  "floatingActions": {
+    "bookCall": "Book a Call",
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Hello! I'd like to get in touch.",
+    "openContact": "Open contact options"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "We encountered an unexpected error. Please try refreshing the page.",
+    "details": "Error details",
+    "tryAgain": "Try again",
+    "refresh": "Refresh page"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "getStarted": "Get Started",
+    "viewWork": "View Our Work",
+    "hidden": "Hidden",
+    "dismiss": "Dismiss",
+    "cookieConsent": {
+      "message": "We use cookies to improve your browsing experience and analyze site usage.",
+      "accept": "Accept",
+      "decline": "Decline",
+      "learnMore": "Learn more",
+      "settings": "Cookie settings"
+    }
+  },
+  "navigation": {
+    "home": "Home",
+    "solutions": "Solutions",
+    "wordpress": "WordPress Solutions",
+    "shopify": "Shopify Solutions",
+    "clientPortal": "Client Portal",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog",
+    "blogPost": "Blog Post"
+  },
+  "faq": {
+    "collapseAll": "Collapse All",
+    "expandAll": "Expand All"
+  },
+  "seo": {
+    "clientPortalH1": "Client Portal for Project Management | Fast & Transparent"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or may have been moved.",
+    "goBack": "Go Back",
+    "goHome": "Go Home",
+    "portalLogin": "Portal Login",
+    "needHelp": "Need help?",
+    "contactTeam": "Contact our team"
+  },
+  "stickyCta": {
+    "text": "Book a Call",
+    "textHe": "קבעו שיחה"
+  },
+  "exitIntent": {
+    "heading": "Before you go...",
+    "subheading": "Let us help you take your business to the next level",
+    "feature1Title": "In-Depth Store Analysis",
+    "feature1Description": "We'll review your store's performance and uncover growth opportunities you didn't know existed.",
+    "feature2Title": "Expert Guidance",
+    "feature2Description": "Work together to improve your store, optimize conversions, and increase sales.",
+    "description": "We'd love to hear about your project and understand how we can help you succeed.",
+    "learnMore": "Read more about our services",
+    "cta": "Run Free Store Analyzer",
+    "secondaryCta": "Book a call instead"
+  }
+}

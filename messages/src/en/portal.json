@@ -1,0 +1,8 @@
+{
+  "portal": {
+    "toast": {
+      "cvPdfReady": "CV PDF ready",
+      "cvPdfFailed": "Failed to generate CV PDF"
+    }
+  }
+}

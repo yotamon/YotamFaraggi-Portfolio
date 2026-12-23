@@ -1,0 +1,96 @@
+import createNextIntlPlugin from 'next-intl/plugin';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
+const withNextIntl = createNextIntlPlugin();
+
+// Hosting configuration (see config/site.ts and docs/HOSTING.md):
+//  A) NEXT_PUBLIC_BASE_PATH=          -> yotamfaraggi.com root
+//  B) NEXT_PUBLIC_BASE_PATH=/yotam    -> reverse proxy under cart-shift.com
+const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const basePath = rawBasePath === '/' ? '' : rawBasePath.replace(/\/$/, '');
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  ...(basePath ? { basePath } : {}),
+  outputFileTracingRoot: projectRoot,
+  // Keep serverless Chromium outside the Turbopack server bundle so its
+  // package-relative binary lookup remains valid at runtime.
+  serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+  // Chromium resolves its Brotli-packed binaries dynamically, so Next's
+  // static tracer cannot reliably discover them. Explicitly include the
+  // package for the CV renderer function, including pnpm's virtual-store path.
+  outputFileTracingIncludes: {
+    '/api/cv/render': [
+      './node_modules/@sparticuz/chromium/**/*',
+      './node_modules/.pnpm/@sparticuz+chromium@*/node_modules/@sparticuz/chromium/**/*',
+    ],
+  },
+  turbopack: {
+    root: projectRoot,
+  },
+  experimental: {
+    optimizePackageImports: ['framer-motion'],
+    staticGenerationMaxConcurrency: 4,
+  },
+  images: {
+    unoptimized: false,
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    localPatterns: [
+      {
+        pathname: '/images/**',
+      },
+    ],
+  },
+  poweredByHeader: false,
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin-allow-popups',
+          },
+        ],
+      },
+      // Static master CV: attachment vs inline disposition. Mirrored in
+      // vercel.json so behavior is identical on Vercel and elsewhere.
+      {
+        source: '/cv/yotam-faraggi-senior-full-stack-product-engineer-cv.pdf',
+        headers: [
+          { key: 'Content-Type', value: 'application/pdf' },
+          {
+            key: 'Content-Disposition',
+            value:
+              'attachment; filename="yotam-faraggi-senior-full-stack-product-engineer-cv.pdf"',
+          },
+          { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600' },
+        ],
+      },
+      {
+        source: '/cv/yotam-faraggi-senior-full-stack-product-engineer-cv-inline.pdf',
+        headers: [
+          { key: 'Content-Type', value: 'application/pdf' },
+          {
+            key: 'Content-Disposition',
+            value:
+              'inline; filename="yotam-faraggi-senior-full-stack-product-engineer-cv.pdf"',
+          },
+          { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600' },
+        ],
+      },
+    ];
+  },
+  reactStrictMode: true,
+  typescript: {
+    ignoreBuildErrors: false,
+    tsconfigPath: process.env.NODE_ENV === 'production' ? 'tsconfig.build.json' : 'tsconfig.json',
+  },
+};
+
+export default withNextIntl(nextConfig);

@@ -1,0 +1,31 @@
+{
+  "name": "Yotam Faraggi - Senior Product Engineer",
+  "short_name": "Yotam Faraggi",
+  "description": "Professional profile of Yotam Faraggi, Senior Product Engineer in Berlin.",
+  "start_url": "/en/yotam",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "developer"
+  ],
+  "screenshots": []
+}
