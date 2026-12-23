@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { siteUrl as configuredSiteUrl } from '@/config/site';
+import { siteUrl as configuredSiteUrl, allowIndexing } from '@/config/site';
 
 type Locale = 'en' | 'he';
 type Page = 'work' | 'experience' | 'about' | 'contact';
@@ -26,7 +26,7 @@ export function personalPageMetadata(locale: Locale, page: Page): Metadata {
   return {
     title: { absolute: copy.title },
     description: copy.description,
-    robots: { index: true, follow: true },
+    robots: { index: allowIndexing, follow: allowIndexing },
     alternates: {
       canonical: base + '/' + locale + suffix,
       languages: {

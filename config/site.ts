@@ -31,4 +31,11 @@ export function withBasePath(path: string): string {
 }
 
 /** Host + basePath display string, e.g. "cart-shift.com" or "cart-shift.com/yotam". */
+/**
+ * Search indexing stays OFF until the owner activates the personal domain
+ * (Phase 11) by setting NEXT_PUBLIC_ALLOW_INDEXING=true. This keeps the
+ * temporary Vercel deployment out of search indexes in every environment.
+ */
+export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true';
+
 export const siteDisplayHost = `${siteOrigin.replace(/^https?:\/\//, '')}${basePath}`;

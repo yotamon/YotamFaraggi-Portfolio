@@ -9,7 +9,7 @@ import {
 } from '@/lib/portfolio-showcase';
 import ProjectShowcase from '../../../portfolio/[slug]/ProjectShowcase';
 import '../../../portfolio/[slug]/project-showcase.css';
-import { siteUrl as configuredSiteUrl } from '@/config/site';
+import { siteUrl as configuredSiteUrl, allowIndexing } from '@/config/site';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'x-default': site + '/en/yotam/work/' + slug,
       },
     },
-    robots: { index: true, follow: true },
+    robots: { index: allowIndexing, follow: allowIndexing },
     openGraph: {
       title: project.title + ' | Yotam Faraggi',
       description: project.summary,
