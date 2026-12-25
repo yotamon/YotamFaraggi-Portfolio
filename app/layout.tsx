@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: 'Yotam Faraggi | Senior Product Engineer in Berlin',
   description:
     'Professional profile of Yotam Faraggi, a Berlin-based Senior Product Engineer with 10+ years in production software across full-stack products, commerce, APIs, integrations, cloud and product engineering.',
+  verification: {
+    other: {
+      'msvalidate.01': 'ABE3021B8B0BEA931E2D80B778A32F80',
+    },
+  },
   icons: {
     icon: withBasePath('/favicon.ico'),
     apple: [
