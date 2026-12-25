@@ -72,6 +72,12 @@ export async function generateMetadata({
     },
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION,
+      // Must live here, not only in app/layout.tsx: this generateMetadata
+      // defines `verification`, which replaces the root layout's object,
+      // so a root-only msvalidate.01 never reaches the homepage head.
+      other: {
+        'msvalidate.01': 'ABE3021B8B0BEA931E2D80B778A32F80',
+      },
     },
     other: {
       'og:locale:alternate': isHebrew ? 'en_US' : 'he_IL',
