@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { RadixProvider } from '@/components/providers/RadixProvider';
 import { siteUrl, withBasePath, allowIndexing } from '@/config/site';
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 const rubik = Rubik({ subsets: ['hebrew', 'latin'], variable: '--font-rubik', display: 'swap' });
@@ -131,6 +132,7 @@ export default async function LocaleLayout({
       </head>
       <body className={`font-sans ${isRtl ? 'lang-he' : ''}`} suppressHydrationWarning>
         <RadixProvider dir={direction}>{children}</RadixProvider>
+        <GoogleAnalytics gaId="G-NH899JM9NQ" />
       </body>
     </html>
   );
