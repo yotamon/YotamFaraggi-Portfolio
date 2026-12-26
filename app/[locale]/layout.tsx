@@ -71,7 +71,12 @@ export async function generateMetadata({
       },
     },
     verification: {
-      google: process.env.GOOGLE_SITE_VERIFICATION,
+      google: [
+        ...(process.env.GOOGLE_SITE_VERIFICATION
+          ? [process.env.GOOGLE_SITE_VERIFICATION]
+          : []),
+        'Z1E9nl9mVTSIYX0-F75FVFxkO7dagIG86I_oZuEufzg',
+      ],
       // Must live here, not only in app/layout.tsx: this generateMetadata
       // defines `verification`, which replaces the root layout's object,
       // so a root-only msvalidate.01 never reaches the homepage head.
