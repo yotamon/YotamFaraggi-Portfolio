@@ -21,7 +21,7 @@ export const translations = {
     portraitAlt: 'Portrait of Yotam Faraggi',
 
     role: 'Senior product engineer',
-    intro: 'I take software from the first sketch to production, and stay to run it. Over 10+ years I have done that for healthcare, fintech, commerce and enterprise teams.',
+    intro: 'I take software from the first sketch to production, and stay to run it. For more than 10 years I have done that for healthcare, fintech, commerce and enterprise teams.',
     seeWork: 'See selected work',
     facts: ['Based in Berlin', 'EU citizen, authorized to work in Germany', 'Open to full-time senior roles'],
 
