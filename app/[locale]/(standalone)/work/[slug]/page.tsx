@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import cvMessages from '@/messages/src/en/cv.json';
 import {
   getPortfolioShowcase,
   getNextPortfolioShowcase,
@@ -87,7 +88,7 @@ export default async function PersonalProjectCaseStudy({ params }: Props) {
       <ProjectShowcase
         project={project}
         nextProject={nextProject}
-        locale={language}
+        locale={language} email={cvMessages.cv.email}
         projectBasePath={(language === 'he' ? '/he' : '') + '/work'}
       />
     </>

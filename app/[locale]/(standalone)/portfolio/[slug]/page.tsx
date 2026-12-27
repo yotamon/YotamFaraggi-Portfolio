@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import cvMessages from '@/messages/src/en/cv.json';
 import { routing } from '@/i18n/routing';
 import ProjectShowcase from './ProjectShowcase';
 import './project-showcase.css';
@@ -91,7 +92,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ProjectShowcase project={project} nextProject={nextProject} locale={validLocale} />
+      <ProjectShowcase project={project} nextProject={nextProject} locale={validLocale} email={cvMessages.cv.email} />
     </>
   );
 }

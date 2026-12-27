@@ -61,7 +61,7 @@ vec2 scene(vec3 p) {
   a.x *= small;
   if (a.x < hit.x) hit = a;
 
-  q = p - vec3(-halfWidth + .10, -1.32, -.05);
+  q = p - vec3(-halfWidth - .12, -1.74, -.05);
   q.xy = turn(-.7 + sin(time * .8) * .09) * q.xy;
   q.yz = turn(-.34) * q.yz;
   q /= small;
@@ -130,18 +130,29 @@ void main(){
   vec3 rd = vec3(0.0,0.0,-1.0);
   float t = 0.0;
   float id = -1.0;
+  // Remember the nearest miss so silhouettes can fade out over one pixel instead of stair-stepping.
+  float nearest = 99.0;
+  float nearestT = 0.0;
+  float nearestId = -1.0;
   bool found = false;
   for(int i = 0; i < 64; i++){
     vec2 d = scene(ro + rd * t);
     if(d.x < .0035){ id = d.y; found = true; break; }
+    if(d.x < nearest){ nearest = d.x; nearestT = t; nearestId = d.y; }
     t += max(d.x * .81,.012);
     if(t > 9.0) break;
   }
-  if(!found){ outColor = vec4(0.0); return; }
+  float alpha = 1.0;
+  if(!found){
+    alpha = 1.0 - smoothstep(0.0, 4.5 / u_resolution.y, nearest);
+    if(alpha <= 0.0){ outColor = vec4(0.0); return; }
+    t = nearestT;
+    id = nearestId;
+  }
   vec3 p = ro + rd * t;
   vec3 n = normalAt(p);
   vec3 color = colorize(p,n,id,rd);
-  outColor = vec4(color,1.0);
+  outColor = vec4(color,alpha);
 }
 `;
 

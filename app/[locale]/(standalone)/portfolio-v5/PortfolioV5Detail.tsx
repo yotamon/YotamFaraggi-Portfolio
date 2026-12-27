@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { getPortfolioShowcases } from '@/lib/portfolio-showcase';
+import ContactBand from './ContactBand';
 import { translations, type PortfolioV5Locale } from './v5-copy';
 import V5Navigation from './V5Navigation';
 import WorkExhibition from './WorkExhibition';
@@ -10,89 +12,45 @@ type Props = { locale: PortfolioV5Locale; kind: Kind; email: string };
 export default function PortfolioV5Detail({ locale, kind, email }: Props) {
   const t = translations[locale];
   const isHebrew = locale === 'he';
-  const homeHref = locale === 'he' ? '/he' : '';
-  const projects = kind === 'work' ? getPortfolioShowcases(locale) : [];
+  const home = isHebrew ? '/he' : '';
 
   return (
-    <main className={'v5-page v5-subpage v5-subpage--' + kind} dir={isHebrew ? 'rtl' : 'ltr'}>
-      <a className="v5-skip-link" href="#v5-content">
-        {isHebrew ? 'דלג לתוכן' : 'Skip to content'}
-      </a>
+    <main className={`yf-page yf-page--${kind}`} dir={isHebrew ? 'rtl' : 'ltr'}>
+      <a className="yf-skip" href="#yf-content">{t.skip}</a>
       <V5Navigation locale={locale} section={kind} />
-      <div id="v5-content" className="v5-subpage-main" tabIndex={-1}>
-        {kind === 'work' && <WorkExhibition projects={projects} locale={locale} />}
+      <div id="yf-content" tabIndex={-1}>
+        {kind === 'work' && <WorkExhibition projects={getPortfolioShowcases(locale)} locale={locale} />}
 
         {kind === 'about' && (
-          <section className="v5-inner-about v5-shell">
-            <div className="v5-about-grid">
-              <div className="v5-about-copy">
-                <span className="v5-section-kicker">{t.aboutEyebrow}</span>
-                <h1>{t.aboutTitleA}<br /><em>{t.aboutTitleB}</em></h1>
-                <p className="v5-about-body">{t.aboutBody}</p>
-                <p className="v5-about-aside">{t.aboutNote}</p>
-                <div className="v5-about-extras">
-                  <a href={homeHref + '/experience'} className="v5-inline-link">
-                    {isHebrew ? 'לצפייה בקורות החיים' : 'Explore my experience'} <span aria-hidden="true">↗</span>
-                  </a>
-                  <a href={homeHref + '/contact'} className="v5-inline-link">
-                    {t.contact} <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
+          <>
+            <section className="yf-wrap yf-about">
+              <div className="yf-about-copy">
+                <h1 className="yf-display">{t.aboutTitle}</h1>
+                {t.aboutBody.map(paragraph => <p className="yf-lead" key={paragraph}>{paragraph}</p>)}
+                <Link className="yf-link" href={`${home}/experience`}>{t.aboutExperience}</Link>
               </div>
-              <div className="v5-about-visual">
-                <figure className="v5-about-portrait">
-                  <div className="v5-about-portrait-stage">
-                    <span className="v5-about-portrait-halo" aria-hidden="true" />
-                    <span className="v5-about-portrait-monogram" aria-hidden="true">YF.</span>
-                    <Image
-                      src="/images/cv/yotam-studio-cv.png"
-                      alt={isHebrew ? 'דיוקן של יותם פרג׳י' : 'Portrait of Yotam Faraggi'}
-                      fill
-                      priority
-                      sizes="(max-width: 680px) calc(100vw - 48px), (max-width: 1024px) 46vw, 520px"
-                      className="v5-about-portrait-image"
-                    />
-                    <span className="v5-about-portrait-edition" aria-hidden="true">PERSON / 001</span>
-                  </div>
-                  <figcaption className="v5-about-portrait-caption">
-                    <span>{isHebrew ? 'יותם פרג׳י' : 'Yotam Faraggi'}</span>
-                    <span>{isHebrew ? 'ברלין · גרמניה' : 'Berlin · Germany'}</span>
-                  </figcaption>
-                </figure>
-                <div className="v5-about-skills">
-                  {t.areas.map((area, index) => (
-                    <div key={area}>
-                      <span>0{index + 1}</span><span>{area}</span><span aria-hidden="true">↗</span>
-                    </div>
+              <div className="yf-about-portrait">
+                <Image src="/images/cv/yotam-studio-cv.png" alt={t.portraitAlt} width={889} height={1024} priority
+                  sizes="(max-width: 860px) 92vw, 42vw" />
+              </div>
+            </section>
+            <section className="yf-values" aria-labelledby="yf-values-title">
+              <div className="yf-wrap">
+                <h2 id="yf-values-title" className="yf-heading">{t.valuesTitle}</h2>
+                <ul>
+                  {t.values.map(value => (
+                    <li key={value.title}>
+                      <h3>{value.title}</h3>
+                      <p>{value.body}</p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-            </div>
-          </section>
-        )}
-
-        {kind === 'contact' && (
-          <section className="v5-inner-contact v5-shell">
-            <div className="v5-inner-contact-sculpture" aria-hidden="true" />
-            <span className="v5-section-kicker">{t.contactEyebrow}</span>
-            <h1>{t.contactTitleA}<br /><span>{t.contactTitleB}</span></h1>
-            <p>{t.contactLead}</p>
-            <a className="v5-email-action" href={'mailto:' + email}>
-              {t.emailMe} <span aria-hidden="true">↗</span>
-            </a>
-            <div className="v5-contact-links">
-              <a href="https://www.linkedin.com/in/yotam-faraggi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="https://github.com/yotamon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href={homeHref || '/'}>{t.home} ↗</a>
-            </div>
-          </section>
+            </section>
+          </>
         )}
       </div>
-      <footer className="v5-subpage-footer v5-shell">
-        <a href={homeHref || '/'}>YF<span>✳</span></a>
-        <span>© {new Date().getFullYear()} · {t.copyright}</span>
-        <a href={homeHref + '/contact'}>{isHebrew ? 'לדבר איתי' : 'Get in touch'} ↗</a>
-      </footer>
+      <ContactBand locale={locale} email={email} heading={kind === 'contact' ? 'h1' : 'h2'} />
     </main>
   );
 }

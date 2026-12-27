@@ -1,9 +1,10 @@
 # Yotam Faraggi — Portfolio
 
 Independent portfolio and CV application for Yotam Faraggi, extracted from
-CartShift Studio (`CartShift/CartShift-Studio`) without redesign. The visual
-design, content, animations, localization (English/Hebrew, RTL), CV system
-and the ALIVE assistant are preserved from the original implementation.
+CartShift Studio (`CartShift/CartShift-Studio`) and redesigned since. Localization
+(English/Hebrew, RTL), the CV system and the ALIVE assistant come from the
+original implementation; the page design is described in
+[portfolio-v5/README.md](app/%5Blocale%5D/%28standalone%29/portfolio-v5/README.md).
 
 Source commit: `568260a2bf6296d6ad55dabb86998aed7bb0c587`
 (see [docs/MIGRATION.md](docs/MIGRATION.md)).
@@ -15,20 +16,18 @@ Tailwind CSS 3 · Framer Motion · Puppeteer/Chromium for CV PDFs · Vitest.
 
 ## Routes
 
+English is unprefixed; Hebrew lives under `/he`.
+
 | Route | Description |
 | --- | --- |
-| `/{en,he}/yotam` | Portfolio home |
-| `/{en,he}/yotam/work` | Selected work |
-| `/{en,he}/yotam/work/[slug]` | Project showcase |
-| `/{en,he}/yotam/experience` | Career experience + CV download |
-| `/{en,he}/yotam/about`, `/{en,he}/yotam/contact` | About / contact |
-| `/{en,he}/cv` | Redirects to experience (historical alias) |
+| `/`, `/he` | Portfolio home |
+| `/work`, `/work/[slug]` | Selected work and case studies |
+| `/experience` | Career experience and CV download |
+| `/about`, `/contact` | About and contact |
 | `/cv/yotam-faraggi-senior-full-stack-product-engineer-cv.pdf` | Static master CV (attachment) |
 | `/cv/yotam-faraggi-senior-full-stack-product-engineer-cv-inline.pdf` | Static master CV (inline) |
 | `/api/cv/render` | On-demand CV variants/tailoring |
 | `/api/yotam/alive`, `/api/yotam/alive/voice` | ALIVE assistant |
-| `/portfolio`, `/portfolio-v2`, `/portfolio-v5/*`, `/cv-v2` | Historical aliases (permanent redirects) |
-| `/{en,he}/portfolio/[slug]` | Legacy project showcase URL |
 
 ## Develop
 

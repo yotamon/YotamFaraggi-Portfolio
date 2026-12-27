@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { AnimatePresence, motion, useReducedMotion, type MotionProps } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from 'lucide-react';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion, type MotionProps } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Github, X } from 'lucide-react';
 import type { PortfolioShowcaseProject, ShowcaseMedia } from '@/lib/portfolio-showcase';
+import ContactBand from '../../portfolio-v5/ContactBand';
+import V5Navigation from '../../portfolio-v5/V5Navigation';
 import { RightFlowProof, WakeMyWayProof, CartShiftProof, EnsemblisProof } from './ProjectProofs';
 
 type Props = {
   project: PortfolioShowcaseProject;
   nextProject: PortfolioShowcaseProject | null;
   locale: string;
+  email: string;
   /** Keep bespoke project stories reusable at legacy and current portfolio routes. */
   projectBasePath?: string;
 };
@@ -76,7 +79,7 @@ function Screen({
 
 function Label({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className={`text-[9px] font-semibold uppercase tracking-[0.18em] sm:text-[10px] ${light ? 'text-white/62' : 'text-black/55'}`}>
+    <p className={`text-sm font-semibold ${light ? 'text-white/62' : 'text-black/65'}`}>
       {children}
     </p>
   );
@@ -88,20 +91,20 @@ function ProjectSnapshot({ project, isHebrew }: { project: PortfolioShowcaseProj
     : { status: 'Status', period: 'Period', ownership: 'Ownership', scope: 'Product scope', stack: 'Stack' };
 
   return (
-    <section className="border-y border-black/12 bg-[#f7f5f0] px-5 py-8 text-[#171719] sm:px-8 sm:py-10 lg:px-12">
-      <div className="mx-auto max-w-[1680px]">
+    <section className="border-y border-black/12 bg-[#f3f1f9] px-[clamp(20px,5vw,72px)] py-8 text-[#1f2036] sm:py-10">
+      <div className="mx-auto max-w-[1360px]">
         <div className="grid gap-px bg-black/12 lg:grid-cols-[.7fr_.55fr_1.35fr_1.7fr]">
           {[
             [labels.status, project.status ?? (isHebrew ? 'פעיל' : 'Active')],
             [labels.period, project.year],
             [labels.ownership, project.role],
           ].map(([label, value]) => (
-            <div key={label} className="bg-[#f7f5f0] p-5 sm:p-6">
+            <div key={label} className="bg-[#f3f1f9] p-5 sm:p-6">
               <Label>{label}</Label>
               <p className="mt-3 text-sm leading-6 text-black/68 sm:text-[15px]">{value}</p>
             </div>
           ))}
-          <div className="bg-[#f7f5f0] p-5 sm:p-6">
+          <div className="bg-[#f3f1f9] p-5 sm:p-6">
             <Label>{labels.scope}</Label>
             <ul className="mt-3 space-y-2">
               {project.highlights.map(item => (
@@ -113,12 +116,26 @@ function ProjectSnapshot({ project, isHebrew }: { project: PortfolioShowcaseProj
             </ul>
           </div>
         </div>
-        <div className="mt-px flex flex-wrap items-center gap-x-4 gap-y-2 bg-[#ece9e2] px-5 py-4 sm:px-6">
-          <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black/42">{labels.stack}</span>
+        <div className="mt-px flex flex-wrap items-center gap-x-4 gap-y-2 bg-[#e4dff2] px-5 py-4 sm:px-6">
+          <span className="text-sm font-semibold text-black/65">{labels.stack}</span>
           {project.technologies.map(technology => (
-            <span key={technology} className="text-[10px] font-semibold uppercase tracking-[0.1em] text-black/58">{technology}</span>
+            <span key={technology} className="text-sm font-semibold text-black/65">{technology}</span>
           ))}
         </div>
+        {(project.liveUrl || project.repositoryUrl) && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1f2036] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#5f49b8]">
+                {copy(isHebrew, 'למוצר החי', 'Open the product')} <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+              </a>
+            )}
+            {project.repositoryUrl && (
+              <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#1f2036] px-6 py-3 text-base font-semibold transition-colors hover:bg-[#1f2036] hover:text-white">
+                <Github className="size-4" /> {copy(isHebrew, 'לקוד המקור', 'View source')}
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -140,24 +157,24 @@ function TechnicalEvidence({
   dark?: boolean;
 }) {
   return (
-    <section className={`${dark ? 'bg-[#171719] text-white' : 'bg-white text-[#171719]'} px-5 py-20 sm:px-8 sm:py-28 lg:px-12`}>
-      <div className="mx-auto max-w-[1680px]">
+    <section className={`${dark ? 'bg-[#1f2036] text-white' : 'bg-white text-[#1f2036]'} px-[clamp(20px,5vw,72px)] py-20 sm:py-28`}>
+      <div className="mx-auto max-w-[1360px]">
         <div className="grid gap-10 lg:grid-cols-[.34fr_1fr] lg:gap-20">
           <div>
             <Label light={dark}>{eyebrow}</Label>
-            <p className={`mt-5 max-w-sm text-sm leading-6 ${dark ? 'text-white/62' : 'text-black/58'}`}>{body}</p>
+            <p className={`mt-5 max-w-sm text-sm leading-6 ${dark ? 'text-white/62' : 'text-black/65'}`}>{body}</p>
           </div>
           <div>
-            <h2 className="max-w-[12ch] text-[12vw] font-medium leading-[.84] tracking-[-.065em] sm:text-[6.5vw] lg:text-[4.8vw] xl:text-[4.8rem]">{title}</h2>
+            <h2 className="max-w-[12ch] text-[12vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[6.5vw] lg:text-[4.8vw] xl:text-[4.8rem]">{title}</h2>
             <div className={`mt-12 grid gap-px ${dark ? 'bg-white/14' : 'bg-black/14'} sm:grid-cols-2 lg:grid-cols-5`}>
               {steps.map((step, index) => (
-                <div key={step} className={`${dark ? 'bg-[#1f1f22]' : 'bg-[#f4f1eb]'} min-h-32 p-5 sm:p-6`}>
-                  <span className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${dark ? 'text-white/38' : 'text-black/38'}`}>{String(index + 1).padStart(2, '0')}</span>
-                  <p className="mt-8 text-base font-medium leading-6 tracking-[-0.02em]">{step}</p>
+                <div key={step} className={`${dark ? 'bg-[#2a2b46]' : 'bg-[#f3f1f9]'} min-h-32 p-5 sm:p-6`}>
+                  <span className={`text-sm font-semibold ${dark ? 'text-white/70' : 'text-black/65'}`}>{String(index + 1).padStart(2, '0')}</span>
+                  <p className="mt-8 text-base font-medium leading-6 tracking-[-.025em]">{step}</p>
                 </div>
               ))}
             </div>
-            <p className={`mt-5 text-[10px] font-semibold uppercase tracking-[0.12em] ${dark ? 'text-white/38' : 'text-black/38'}`}>
+            <p className={`mt-5 text-sm font-semibold ${dark ? 'text-white/70' : 'text-black/65'}`}>
               {isHebrew ? 'תרשים מפושט של גבולות המערכת' : 'Simplified system boundary'}
             </p>
           </div>
@@ -177,12 +194,12 @@ function EngineeringDecisions({
   dark?: boolean;
 }) {
   return (
-    <section className={`${dark ? 'bg-[#171719] text-white' : 'bg-[#eceae5] text-[#171719]'} px-5 py-16 sm:px-8 sm:py-20 lg:px-12`}>
-      <div className="mx-auto max-w-[1680px]">
+    <section className={`${dark ? 'bg-[#1f2036] text-white' : 'bg-[#e9e5f4] text-[#1f2036]'} px-[clamp(20px,5vw,72px)] py-16 sm:py-20`}>
+      <div className="mx-auto max-w-[1360px]">
         <div className="grid gap-8 lg:grid-cols-[.28fr_1fr] lg:gap-20">
           <div>
             <Label light={dark}>{isHebrew ? 'החלטות הנדסיות' : 'Engineering decisions'}</Label>
-            <p className={`mt-4 max-w-xs text-sm leading-6 ${dark ? 'text-white/62' : 'text-black/58'}`}>
+            <p className={`mt-4 max-w-xs text-sm leading-6 ${dark ? 'text-white/62' : 'text-black/65'}`}>
               {isHebrew
                 ? 'כמה מהבחירות שמחזיקות את המוצר אמין, ניתן להבנה וניתן לשינוי.'
                 : 'A few of the choices that keep the product reliable, understandable and changeable.'}
@@ -190,11 +207,11 @@ function EngineeringDecisions({
           </div>
           <div className={`grid gap-px ${dark ? 'bg-white/14' : 'bg-black/14'} lg:grid-cols-3`}>
             {items.map(([title, body], index) => (
-              <div key={title} className={`${dark ? 'bg-[#1f1f22]' : 'bg-[#f6f3ed]'} p-6 sm:p-7`}>
-                <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-white/44' : 'text-black/42'}`}>
+              <div key={title} className={`${dark ? 'bg-[#2a2b46]' : 'bg-[#f8f7fc]'} p-6 sm:p-7`}>
+                <span className={`text-sm font-semibold ${dark ? 'text-white/70' : 'text-black/65'}`}>
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-7 text-2xl font-medium tracking-[-0.04em]">{title}</h3>
+                <h3 className="mt-7 text-2xl font-medium tracking-[-.025em]">{title}</h3>
                 <p className={`mt-4 text-sm leading-6 ${dark ? 'text-white/66' : 'text-black/62'}`}>{body}</p>
               </div>
             ))}
@@ -205,33 +222,6 @@ function EngineeringDecisions({
   );
 }
 
-function SharedHeader({ project, locale, isHebrew }: { project: PortfolioShowcaseProject; locale: string; isHebrew: boolean }) {
-  const portfolioHref = `${locale === 'he' ? '/he' : ''}/work`;
-  const cvHref = `${locale === 'he' ? '/he' : ''}/experience`;
-
-  return (
-    <header className="absolute inset-x-0 top-0 z-40 px-5 py-5 text-white sm:px-8 sm:py-7 lg:px-12">
-      <nav className="mx-auto flex max-w-[1680px] items-center justify-between text-[9px] font-semibold uppercase tracking-[0.17em] sm:text-[10px]" aria-label={isHebrew ? 'ניווט בפרויקט' : 'Project navigation'}>
-        <a href={portfolioHref} className="group flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          <span className="text-white/50">©</span>
-          <span>Yotam Faraggi</span>
-        </a>
-        <div className="flex items-center gap-4 sm:gap-7">
-          <a href={portfolioHref} className="hidden text-white/74 transition-colors hover:text-white sm:inline">{isHebrew ? 'פורטפוליו' : 'Portfolio'}</a>
-          <a href={cvHref} className="hidden text-white/74 transition-colors hover:text-white sm:inline">CV</a>
-          {project.liveUrl ? (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/20 px-4 py-2.5 text-white backdrop-blur transition-colors hover:bg-white hover:text-[#111113]">
-              {isHebrew ? 'למוצר' : 'Live product'} <ArrowUpRight className="size-3.5" />
-            </a>
-          ) : (
-            <span className="rounded-full border border-white/28 bg-black/20 px-4 py-2.5 text-white/78 backdrop-blur">{project.status}</span>
-          )}
-        </div>
-      </nav>
-    </header>
-  );
-}
-
 function StarLinkerProof({ isHebrew }: { isHebrew: boolean }) {
   const [selected, setSelected] = useState(0);
   const nodes = [
@@ -239,8 +229,8 @@ function StarLinkerProof({ isHebrew }: { isHebrew: boolean }) {
     { label: copy(isHebrew, 'פרויקט', 'Project'), name: copy(isHebrew, 'גרסת בטא', 'Beta release'), text: copy(isHebrew, 'פרויקט מחבר בין המטרה לבין העבודה שאפשר לבצע בפועל.', 'A project connects the goal to concrete work.') },
     { label: copy(isHebrew, 'משימה', 'Task'), name: copy(isHebrew, 'בדיקת משתמשים', 'User testing'), text: copy(isHebrew, 'משימה נשארת קשורה לפרויקט ולמטרה במקום להפוך לפריט מבודד ברשימה.', 'A task stays connected to its project and goal instead of becoming an isolated list item.') },
   ];
-  return <section data-interactive-proof="starlinker" className="bg-[#e1dcfa] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-    <div className="mx-auto grid max-w-[1680px] gap-10 lg:grid-cols-[.65fr_1fr] lg:items-center">
+  return <section data-interactive-proof="starlinker" className="bg-[#e1dcfa] px-[clamp(20px,5vw,72px)] py-16 sm:py-24">
+    <div className="mx-auto grid max-w-[1360px] gap-10 lg:grid-cols-[.65fr_1fr] lg:items-center">
       <div>
         <Label>{copy(isHebrew, 'המחשה אינטראקטיבית · לא ממשק חי', 'Interactive illustration · not live product UI')}</Label>
         <h2 className="mt-6 max-w-[14ch] text-4xl font-medium tracking-tight sm:text-6xl">{copy(isHebrew, 'כל פעולה שייכת להקשר.', 'Every action has context.')}</h2>
@@ -260,8 +250,8 @@ function StarLinkerProof({ isHebrew }: { isHebrew: boolean }) {
 
 function PileheadsProof({ isHebrew }: { isHebrew: boolean }) {
   const [played, setPlayed] = useState(false);
-  return <section data-interactive-proof="pileheads" className="bg-[#e9d8b8] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-    <div className="mx-auto grid max-w-[1680px] gap-10 lg:grid-cols-[.65fr_1fr] lg:items-center">
+  return <section data-interactive-proof="pileheads" className="bg-[#e9d8b8] px-[clamp(20px,5vw,72px)] py-16 sm:py-24">
+    <div className="mx-auto grid max-w-[1360px] gap-10 lg:grid-cols-[.65fr_1fr] lg:items-center">
       <div>
         <Label>{copy(isHebrew, 'המחשת חוק · לא משחק מלא', 'Rule illustration · not a full game')}</Label>
         <h2 className="mt-6 max-w-[14ch] text-4xl font-medium tracking-tight sm:text-6xl">{copy(isHebrew, 'ארבעה קלפים. הערימה נשרפת.', 'Four of a kind. Burn the pile.')}</h2>
@@ -287,12 +277,12 @@ function StarLinkerStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative min-h-[100svh] overflow-hidden bg-[#111113] px-5 pb-8 pt-28 text-white sm:px-8 sm:pb-10 sm:pt-32 lg:px-12">
+      <section className="relative min-h-[calc(100svh-72px)] overflow-hidden bg-[#191a2d] px-[clamp(20px,5vw,72px)] pb-8 pt-16 text-white sm:pb-10">
         <div className="pointer-events-none absolute end-[-12%] top-[8%] size-[62vw] rounded-full bg-[#7568f2]/20 blur-[120px]" />
-        <div className="relative mx-auto grid min-h-[calc(100svh-9rem)] max-w-[1680px] items-end gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
+        <div className="relative mx-auto grid min-h-[calc(100svh-13rem)] max-w-[1360px] items-end gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
           <div className="pb-8 lg:pb-14">
             <Label light>{project.number} · {project.year}</Label>
-            <motion.h1 initial={{ opacity: 0, y: 42 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="mt-7 text-[18vw] font-medium leading-[.76] tracking-[-.075em] text-white sm:text-[11vw] lg:text-[7.8vw] xl:text-[7.8rem]" dir="ltr">
+            <motion.h1 initial={{ y: 42 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease }} className="mt-7 text-[18vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[11vw] lg:text-[7.8vw] xl:text-[7.8rem]" dir="ltr">
               Star<br />Linker
             </motion.h1>
             <p className="mt-8 max-w-xl text-lg leading-7 text-white/76 sm:text-2xl sm:leading-9">
@@ -312,12 +302,12 @@ function StarLinkerStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
 
-      <section className="bg-[#eceae5] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-[#e9e5f4] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-[1360px]">
           <motion.div {...reveal} className="grid gap-10 lg:grid-cols-[.34fr_1fr] lg:gap-20">
             <Label>{copy(isHebrew, 'הרעיון', 'The idea')}</Label>
             <div>
-              <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] text-[#171719] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
+              <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] text-[#1f2036] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
                 {copy(isHebrew, 'הקשרים הם המוצר.', 'The connections are the product.')}
               </h2>
               <p className="mt-10 max-w-3xl text-xl leading-8 text-black/68 sm:text-3xl sm:leading-[1.22]">
@@ -328,9 +318,9 @@ function StarLinkerStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
           <motion.div {...reveal} className="mt-20 grid gap-px bg-black/15 sm:grid-cols-4 lg:ms-[24%] lg:mt-28">
             {[copy(isHebrew, 'מטרות', 'Goals'), copy(isHebrew, 'פרויקטים', 'Projects'), copy(isHebrew, 'משימות', 'Tasks'), copy(isHebrew, 'הרגלים', 'Habits')].map((item, index) => (
-              <div key={item} className="bg-[#f5f3ef] p-6 sm:min-h-44 sm:p-7">
-                <span className="text-[9px] font-semibold tracking-[0.16em] text-black/35">0{index + 1}</span>
-                <p className="mt-12 text-2xl font-medium tracking-[-.04em] sm:text-3xl">{item}</p>
+              <div key={item} className="bg-[#f8f7fc] p-6 sm:min-h-44 sm:p-7">
+                <span className="text-sm font-semibold text-black/65">0{index + 1}</span>
+                <p className="mt-12 text-2xl font-medium tracking-[-.025em] sm:text-3xl">{item}</p>
               </div>
             ))}
           </motion.div>
@@ -338,11 +328,11 @@ function StarLinkerStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
       </section>
 
       {dark ? (
-        <section className="overflow-hidden bg-[#19191c] px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[.42fr_1fr] lg:items-center lg:gap-16">
+        <section className="overflow-hidden bg-[#1f2036] px-[clamp(20px,5vw,72px)] py-24 text-white sm:py-32 lg:py-36">
+          <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[.42fr_1fr] lg:items-center lg:gap-16">
             <motion.div {...reveal}>
               <Label light>{copy(isHebrew, 'הסוכן', 'The agent')}</Label>
-              <h2 className="mt-7 max-w-[9ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] sm:text-[7vw] lg:text-[5.2vw] xl:text-[5.2rem]">
+              <h2 className="mt-7 max-w-[9ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[7vw] lg:text-[5.2vw] xl:text-[5.2rem]">
                 {copy(isHebrew, 'AI שנמצא בתוך המפה.', 'AI that lives inside the map.')}
               </h2>
               <p className="mt-8 max-w-xl text-lg leading-8 text-white/68">
@@ -422,13 +412,13 @@ function RightFlowStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0f1724] px-5 pb-20 pt-32 text-white sm:px-8 sm:pb-28 lg:px-12 lg:pb-32">
+      <section className="relative overflow-hidden bg-[#0f1724] px-[clamp(20px,5vw,72px)] pb-20 pt-16 sm:pt-24 text-white sm:pb-28 lg:pb-32">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(37,99,235,.22),transparent_45%)]" />
-        <div className="relative mx-auto max-w-[1680px]">
+        <div className="relative mx-auto max-w-[1360px]">
           <div className="grid gap-12 lg:grid-cols-[1fr_.38fr] lg:items-end">
             <div>
               <Label light>{project.number} · {copy(isHebrew, 'מערכת אימות', 'Verification system')}</Label>
-              <motion.h1 initial={{ opacity: 0, y: 38 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="mt-8 max-w-[10ch] text-[18vw] font-medium leading-[.76] tracking-[-.075em] text-white sm:text-[11vw] lg:text-[8vw] xl:text-[8rem]" dir="ltr">
+              <motion.h1 initial={{ y: 38 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease }} className="mt-8 max-w-[10ch] text-[18vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[11vw] lg:text-[8vw] xl:text-[8rem]" dir="ltr">
                 RightFlow
               </motion.h1>
             </div>
@@ -446,19 +436,19 @@ function RightFlowStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
 
-      <section className="bg-white px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-white px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-[1360px]">
           <motion.div {...reveal} className="grid gap-10 lg:grid-cols-[.28fr_1fr] lg:gap-20">
             <Label>{copy(isHebrew, 'הזרימה', 'The workflow')}</Label>
-            <h2 className="max-w-[12ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] text-[#172033] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
+            <h2 className="max-w-[12ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] text-[#172033] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
               {copy(isHebrew, 'ממסמך גולמי לממצא שאפשר לעקוב אחריו.', 'From raw document to traceable finding.')}
             </h2>
           </motion.div>
           <div className="mt-20 grid gap-5 lg:ms-[28%] lg:grid-cols-3">
             {steps.map(([title, description], index) => (
               <motion.div {...reveal} key={title} className="border-t-4 border-[#2563eb] bg-[#f1f5fb] p-6 sm:min-h-[22rem] sm:p-8">
-                <span className="text-[10px] font-semibold tracking-[0.18em] text-[#2563eb]">0{index + 1}</span>
-                <h3 className="mt-14 text-4xl font-medium tracking-[-.055em] text-[#172033]">{title}</h3>
+                <span className="text-sm font-semibold text-[#2563eb]">0{index + 1}</span>
+                <h3 className="mt-14 text-4xl font-medium tracking-[-.035em] text-[#172033]">{title}</h3>
                 <p className="mt-6 text-sm leading-6 text-black/62 sm:text-base sm:leading-7">{description}</p>
               </motion.div>
             ))}
@@ -467,14 +457,14 @@ function RightFlowStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
       </section>
 
       {review ? (
-        <section className="bg-[#dfe6ef] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[1fr_.34fr] lg:items-center lg:gap-16">
+        <section className="bg-[#dfe6ef] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-36">
+          <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[1fr_.34fr] lg:items-center lg:gap-16">
             <motion.div {...reveal} className="bg-[#172033] p-3 sm:p-6">
               <Screen media={review} onOpen={() => onOpen(review)} />
             </motion.div>
             <motion.div {...reveal}>
               <Label>{copy(isHebrew, 'עקרון מוצר', 'Product principle')}</Label>
-              <h2 className="mt-7 text-[12vw] font-medium leading-[.84] tracking-[-.065em] text-[#172033] sm:text-[6.5vw] lg:text-[4.5vw] xl:text-[4.5rem]">
+              <h2 className="mt-7 text-[12vw] font-medium leading-[.96] tracking-[-.035em] text-[#172033] sm:text-[6.5vw] lg:text-[4.5vw] xl:text-[4.5rem]">
                 {copy(isHebrew, 'צפוף, אבל אף פעם לא מעורפל.', 'Dense, never opaque.')}
               </h2>
               <p className="mt-8 text-lg leading-8 text-black/64">
@@ -550,18 +540,18 @@ function EnsemblisStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative min-h-[100svh] overflow-hidden bg-[#16121f] px-5 pb-10 pt-28 text-white sm:px-8 sm:pt-32 lg:px-12">
+      <section className="relative min-h-[calc(100svh-72px)] overflow-hidden bg-[#16121f] px-[clamp(20px,5vw,72px)] pb-10 pt-16 text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_18%,rgba(155,114,242,.38),transparent_32%),radial-gradient(circle_at_16%_80%,rgba(255,77,164,.18),transparent_28%)]" />
-        <div className="relative mx-auto flex min-h-[calc(100svh-9rem)] max-w-[1680px] flex-col justify-between">
+        <div className="relative mx-auto flex min-h-[calc(100svh-13rem)] max-w-[1360px] flex-col justify-between">
           <div className="flex items-center justify-between">
             <Label light>{project.number} · {project.status}</Label>
-            <span className="rounded-full border border-white/25 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/72">Music × AI</span>
+            <span className="rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white/72">Music × AI</span>
           </div>
           <div className="py-16 sm:py-24">
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="text-[10vw] font-medium leading-[.86] tracking-[-.065em] text-[#c9b1ff] sm:text-[6vw] lg:text-[4.6vw]">
+            <motion.p initial={{ y: 18 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }} className="text-[10vw] font-medium leading-[.96] tracking-[-.035em] text-[#c9b1ff] sm:text-[6vw] lg:text-[4.6vw]">
               {copy(isHebrew, 'Release is not a date.', 'A release is not a date.')}
             </motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 42 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.06, ease }} className="mt-4 text-[20vw] font-medium leading-[.72] tracking-[-.08em] text-white sm:text-[12vw] lg:text-[9vw] xl:text-[9rem]" dir="ltr">
+            <motion.h1 initial={{ y: 42 }} animate={{ y: 0 }} transition={{ duration: 0.85, delay: 0.06, ease }} className="mt-4 text-[20vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[12vw] lg:text-[9vw] xl:text-[9rem]" dir="ltr">
               Ensemblis
             </motion.h1>
           </div>
@@ -578,11 +568,11 @@ function EnsemblisStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
 
-      <section className="bg-[#f3eff8] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-[#f3eff8] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-[1360px]">
           <motion.div {...reveal} className="grid gap-10 lg:grid-cols-[.28fr_1fr] lg:gap-20">
             <Label>{copy(isHebrew, 'מחזור הריליס', 'Release lifecycle')}</Label>
-            <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] text-[#241a32] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
+            <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] text-[#241a32] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
               {copy(isHebrew, 'לא עוד אוסף כלים. רצף אחד.', 'Not a stack of tools. One continuum.')}
             </h2>
           </motion.div>
@@ -590,7 +580,7 @@ function EnsemblisStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
             {phases.map(([title, description], index) => (
               <motion.div {...reveal} key={title} className="grid gap-5 border-b border-[#2a2036]/14 py-8 last:border-b-0 sm:grid-cols-[5rem_.42fr_1fr] sm:items-start sm:py-10">
                 <span className="text-sm font-semibold text-[#9b72f2]">0{index + 1}</span>
-                <h3 className="text-4xl font-medium tracking-[-.05em] text-[#241a32] sm:text-5xl">{title}</h3>
+                <h3 className="text-4xl font-medium tracking-[-.025em] text-[#241a32] sm:text-5xl">{title}</h3>
                 <p className="max-w-xl text-base leading-7 text-[#241a32]/62">{description}</p>
               </motion.div>
             ))}
@@ -598,23 +588,23 @@ function EnsemblisStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         </div>
       </section>
 
-      <section className="bg-[#9b72f2] px-5 py-24 text-[#16121f] sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-        <motion.div {...reveal} className="mx-auto grid max-w-[1680px] gap-10 lg:grid-cols-[.7fr_1fr] lg:gap-24">
+      <section className="bg-[#9b72f2] px-[clamp(20px,5vw,72px)] py-24 text-[#16121f] sm:py-32 lg:py-36">
+        <motion.div {...reveal} className="mx-auto grid max-w-[1360px] gap-10 lg:grid-cols-[.7fr_1fr] lg:gap-24">
           <div>
             <Label>{copy(isHebrew, 'למה עכשיו', 'Why it exists')}</Label>
-            <h2 className="mt-7 max-w-[9ch] text-[13vw] font-medium leading-[.8] tracking-[-.07em] sm:text-[7vw] lg:text-[5.4vw] xl:text-[5.4rem]">
+            <h2 className="mt-7 max-w-[9ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[7vw] lg:text-[5.4vw] xl:text-[5.4rem]">
               {copy(isHebrew, 'אמנים עובדים כמו צוות. הכלים עדיין מתייחסים אליהם כמשתמש בודד.', 'Artists operate like teams. Their tools still treat them like isolated users.')}
             </h2>
           </div>
           <div className="self-end border-t border-[#16121f]/30 pt-7">
             <p className="max-w-2xl text-xl leading-8 sm:text-2xl sm:leading-9">{project.audience}</p>
-            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-[#16121f]/62">{project.role}</p>
+            <p className="mt-8 text-sm font-semibold text-[#16121f]/62">{project.role}</p>
           </div>
         </motion.div>
       </section>
 
       {concept && (
-        <section className="bg-[#1d1828] px-5 py-16 text-white sm:px-8 lg:px-12">
+        <section className="bg-[#1d1828] px-[clamp(20px,5vw,72px)] py-16 text-white">
           <figure className="mx-auto max-w-5xl">
             <Screen media={concept} onOpen={() => onOpen(concept)} mode="bare" />
             <figcaption className="mt-4 text-sm text-white/75">{concept.caption}</figcaption>
@@ -653,13 +643,13 @@ function WakeMyWayStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#171312] px-5 pb-20 pt-32 text-white sm:px-8 sm:pb-28 lg:px-12 lg:pb-32">
+      <section className="relative overflow-hidden bg-[#171312] px-[clamp(20px,5vw,72px)] pb-20 pt-16 sm:pt-24 text-white sm:pb-28 lg:pb-32">
         <div className="pointer-events-none absolute end-[-10%] top-[-10%] size-[55vw] rounded-full bg-[#ff8b5f]/24 blur-[120px]" />
-        <div className="relative mx-auto max-w-[1680px]">
+        <div className="relative mx-auto max-w-[1360px]">
           <div className="grid gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-center">
             <div>
               <Label light>{project.number} · Android</Label>
-              <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="mt-8 text-[17vw] font-medium leading-[.76] tracking-[-.075em] text-white sm:text-[10vw] lg:text-[7vw] xl:text-[7rem]" dir="ltr">
+              <motion.h1 initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease }} className="mt-8 text-[15vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[10vw] lg:text-[7vw] xl:text-[7rem]" dir="ltr">
                 Wake<br />MyWay
               </motion.h1>
               <p className="mt-8 max-w-xl text-xl leading-8 text-white/72 sm:text-2xl sm:leading-9">
@@ -677,11 +667,11 @@ function WakeMyWayStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
 
-      <section className="bg-[#fff6ef] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-[#fff6ef] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-[1360px]">
           <motion.div {...reveal} className="grid gap-10 lg:grid-cols-[.3fr_1fr] lg:gap-20">
             <Label>{copy(isHebrew, 'מסע השכמה', 'Wake journey')}</Label>
-            <h2 className="max-w-[12ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] text-[#2b1b16] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
+            <h2 className="max-w-[12ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] text-[#2b1b16] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
               {copy(isHebrew, 'המוצר מתחיל בלילה, לא בבוקר.', 'The product starts the night before.')}
             </h2>
           </motion.div>
@@ -693,8 +683,8 @@ function WakeMyWayStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
               ['07:05', copy(isHebrew, 'למידה מקומית', 'Learn locally'), copy(isHebrew, 'המערכת לומדת מה עבד בלי להפוך את ההשכמה לעוד שירות ענן שמכיר את כל הבוקר שלך.', 'The app learns what worked without turning your wake-up routine into another cloud service that knows your morning.')],
             ].map(([time, title, text]) => (
               <motion.div {...reveal} key={time} className="grid gap-5 border-b border-[#2b1b16]/14 py-8 sm:grid-cols-[7rem_.45fr_1fr] sm:py-10">
-                <span className="text-2xl font-medium tracking-[-.04em] text-[#ff6f3d]">{time}</span>
-                <h3 className="text-3xl font-medium tracking-[-.05em] text-[#2b1b16]">{title}</h3>
+                <span className="text-2xl font-medium tracking-[-.025em] text-[#ff6f3d]">{time}</span>
+                <h3 className="text-3xl font-medium tracking-[-.025em] text-[#2b1b16]">{title}</h3>
                 <p className="max-w-xl text-base leading-7 text-[#2b1b16]/62">{text}</p>
               </motion.div>
             ))}
@@ -703,14 +693,14 @@ function WakeMyWayStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
       </section>
 
       {schedule ? (
-        <section className="bg-[#ff8b5f] px-5 py-24 text-[#24130d] sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[.48fr_1fr] lg:items-center lg:gap-24">
+        <section className="bg-[#ff8b5f] px-[clamp(20px,5vw,72px)] py-24 text-[#24130d] sm:py-32 lg:py-36">
+          <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[.48fr_1fr] lg:items-center lg:gap-24">
             <motion.div {...reveal} className="mx-auto w-full max-w-[24rem]">
               <Screen media={schedule} onOpen={() => onOpen(schedule)} mode="phone" />
             </motion.div>
             <motion.div {...reveal}>
               <Label>{copy(isHebrew, 'אמינות לפני קסם', 'Reliability before magic')}</Label>
-              <h2 className="mt-7 max-w-[10ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] sm:text-[7vw] lg:text-[5.5vw] xl:text-[5.5rem]">
+              <h2 className="mt-7 max-w-[10ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[7vw] lg:text-[5.5vw] xl:text-[5.5rem]">
                 {copy(isHebrew, 'שעון מעורר חייב לעבוד גם כשה־AI לא מעניין אף אחד.', 'An alarm still has to work when nobody cares about the AI.')}
               </h2>
               <p className="mt-9 max-w-2xl text-lg leading-8 text-[#24130d]/72 sm:text-xl">{project.summary}</p>
@@ -719,8 +709,8 @@ function WakeMyWayStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         </section>
       ) : null}
 
-      <section className="bg-[#fff6ef] px-5 py-16 text-[#24130d] sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1440px]">
+      <section className="bg-[#fff6ef] px-[clamp(20px,5vw,72px)] py-16 text-[#24130d]">
+        <div className="mx-auto max-w-[1360px]">
           <h2 className="mb-8 text-3xl font-medium tracking-tight sm:text-5xl">{copy(isHebrew, 'עוד ממסכי האפליקציה', 'More from the Android app')}</h2>
           <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
             {project.gallery.slice(3).map(media => (
@@ -799,12 +789,12 @@ function CartShiftStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#111113] px-5 pb-16 pt-32 text-white sm:px-8 sm:pb-24 lg:px-12 lg:pb-28">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="relative overflow-hidden bg-[#191a2d] px-[clamp(20px,5vw,72px)] pb-16 pt-16 sm:pt-24 text-white sm:pb-24 lg:pb-28">
+        <div className="mx-auto max-w-[1360px]">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
               <Label light>{project.number} · {copy(isHebrew, 'Studio operating system', 'Studio operating system')}</Label>
-              <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }} className="mt-7 max-w-[9ch] text-[17vw] font-medium leading-[.77] tracking-[-.075em] text-white sm:text-[10vw] lg:text-[7.4vw] xl:text-[7.4rem]" dir="ltr">
+              <motion.h1 initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease }} className="mt-7 max-w-[9ch] text-[17vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[10vw] lg:text-[7.4vw] xl:text-[7.4rem]" dir="ltr">
                 CartShift<br />Studio
               </motion.h1>
             </div>
@@ -822,11 +812,11 @@ function CartShiftStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
 
-      <section className="bg-[#eceae5] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-40">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-[#e9e5f4] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-[1360px]">
           <motion.div {...reveal} className="grid gap-10 lg:grid-cols-[.28fr_1fr] lg:gap-20">
             <Label>{copy(isHebrew, 'מערכת אחת', 'One operating loop')}</Label>
-            <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.82] tracking-[-.068em] text-[#1c1b20] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
+            <h2 className="max-w-[11ch] text-[13vw] font-medium leading-[.96] tracking-[-.035em] text-[#1c1b20] sm:text-[7vw] lg:text-[5.8vw] xl:text-[5.8rem]">
               {copy(isHebrew, 'לא רק אתר. איך העסק עובד.', 'Not just the website. How the business runs.')}
             </h2>
           </motion.div>
@@ -834,8 +824,8 @@ function CartShiftStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
             {stages.map(([title, text], index) => (
               <motion.div {...reveal} key={title} className="relative min-h-[24rem] overflow-hidden bg-[#1c1b20] p-7 text-white sm:p-8">
                 <div className="absolute end-[-20%] top-[-15%] size-56 rounded-full bg-[#6257d8]/30 blur-3xl" />
-                <span className="relative text-[9px] font-semibold tracking-[0.16em] text-white/42">0{index + 1}</span>
-                <h3 className="relative mt-20 text-4xl font-medium tracking-[-.055em] sm:text-5xl">{title}</h3>
+                <span className="relative text-sm font-semibold text-white/70">0{index + 1}</span>
+                <h3 className="relative mt-20 text-4xl font-medium tracking-[-.035em] sm:text-5xl">{title}</h3>
                 <p className="relative mt-7 text-base leading-7 text-white/62">{text}</p>
               </motion.div>
             ))}
@@ -844,14 +834,14 @@ function CartShiftStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
       </section>
 
       {dark ? (
-        <section className="bg-[#d7d2ff] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
-          <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[1fr_.38fr] lg:items-center lg:gap-20">
-            <motion.div {...reveal} className="bg-[#111113] p-3 sm:p-6">
+        <section className="bg-[#d7d2ff] px-[clamp(20px,5vw,72px)] py-24 sm:py-32 lg:py-36">
+          <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[1fr_.38fr] lg:items-center lg:gap-20">
+            <motion.div {...reveal} className="bg-[#191a2d] p-3 sm:p-6">
               <Screen media={dark} onOpen={() => onOpen(dark)} />
             </motion.div>
             <motion.div {...reveal}>
               <Label>{copy(isHebrew, 'Dogfooding', 'Dogfooding')}</Label>
-              <h2 className="mt-7 text-[12vw] font-medium leading-[.84] tracking-[-.065em] text-[#1c1b20] sm:text-[6vw] lg:text-[4.5vw] xl:text-[4.5rem]">
+              <h2 className="mt-7 text-[12vw] font-medium leading-[.96] tracking-[-.035em] text-[#1c1b20] sm:text-[6vw] lg:text-[4.5vw] xl:text-[4.5rem]">
                 {copy(isHebrew, 'אני הלקוח הכי תובעני של המוצר הזה.', 'I am the most demanding client of this product.')}
               </h2>
               <p className="mt-8 text-lg leading-8 text-[#1c1b20]/66">
@@ -922,11 +912,11 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#241b18] px-5 pb-16 pt-32 text-white sm:px-8 sm:pb-24 lg:px-12">
-        <div className="mx-auto grid max-w-[1680px] items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+      <section className="relative overflow-hidden bg-[#241b18] px-[clamp(20px,5vw,72px)] pb-16 pt-16 sm:pt-24 text-white sm:pb-24">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div>
             <Label light>{project.number} · {copy(isHebrew, 'משחק פיזי ודיגיטלי', 'Physical-first game')}</Label>
-            <motion.h1 {...reveal} dir="ltr" className="mt-8 text-[15vw] font-black leading-[.85] tracking-[-.065em] text-[#f4d5a5] sm:text-[11vw] lg:text-[6.6vw]">PILEHEADS</motion.h1>
+            <motion.h1 {...reveal} dir="ltr" className="mt-8 text-[15vw] font-black leading-[.96] tracking-[-.035em] text-[#f4d5a5] sm:text-[11vw] lg:text-[6.6vw]">PILEHEADS</motion.h1>
             <p className="mt-8 max-w-xl text-xl leading-8 text-white/80 sm:text-2xl">{copy(isHebrew, 'אותו שולחן, גם כשכל שחקן נמצא במקום אחר.', 'One tabletop, even when everyone is somewhere else.')}</p>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/65">{project.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -941,11 +931,11 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         </div>
       </section>
       <ProjectSnapshot project={project} isHebrew={isHebrew} />
-      <section className="bg-[#f0d7b4] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto grid max-w-[1680px] items-center gap-12 lg:grid-cols-[1fr_.42fr] lg:gap-20">
+      <section className="bg-[#f0d7b4] px-[clamp(20px,5vw,72px)] py-20 sm:py-28">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-12 lg:grid-cols-[1fr_.42fr] lg:gap-20">
           <motion.div {...reveal}>
             <Label>{copy(isHebrew, 'אתגר המוצר', 'The product challenge')}</Label>
-            <h2 className="mt-7 max-w-[13ch] text-[12vw] font-medium leading-[.86] tracking-[-.06em] sm:text-[7vw] lg:text-[5vw]">{copy(isHebrew, 'לשמור על הקצב של משחק אמיתי.', 'Keep the rhythm of a real card game.')}</h2>
+            <h2 className="mt-7 max-w-[13ch] text-[12vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[7vw] lg:text-[5vw]">{copy(isHebrew, 'לשמור על הקצב של משחק אמיתי.', 'Keep the rhythm of a real card game.')}</h2>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-black/70">{copy(isHebrew, 'המשחק משלב שלוש שכבות קלפים, פעולות מיוחדות והתערבויות מהירות מחוץ לתור. הסימולטור מאפשר לבדוק את החוקים, בעוד שעיצוב החפיסה הפיזית מכתיב חוויית משחק ברורה וטקטילית.', 'Three layers of cards, special actions and fast out-of-turn interventions make the rules deceptively complex. The simulator helps explore the rules while the physical deck informs a clear, tactile experience.')}</p>
             <div className="mt-10 grid grid-cols-2 gap-4 border-t border-black/20 pt-6">
               <div><p className="text-5xl font-medium tracking-tight">58</p><p className="mt-2 text-sm">{copy(isHebrew, 'קלפים בחפיסה', 'Cards in the deck')}</p></div>
@@ -959,7 +949,7 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         </div>
       </section>
       {result && (
-        <section className="bg-[#183b34] px-5 py-16 text-[#fff0ce] sm:px-8 lg:px-12">
+        <section className="bg-[#183b34] px-[clamp(20px,5vw,72px)] py-16 text-[#fff0ce]">
           <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_.65fr] md:gap-16">
             <div>
               <h2 className="text-4xl font-black tracking-tight sm:text-6xl">{copy(isHebrew, 'איך נגמר הסיבוב?', 'How did the round end?')}</h2>
@@ -970,7 +960,7 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         </section>
       )}
       {opening && deck && (
-        <section className="bg-[#f7ead2] px-5 py-16 text-[#241b18] sm:px-8 lg:px-12">
+        <section className="bg-[#f7ead2] px-[clamp(20px,5vw,72px)] py-16 text-[#241b18]">
           <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
             {[opening, deck].map(media => (
               <figure key={media.src} className="min-w-0">
@@ -993,8 +983,8 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
         [copy(isHebrew, 'מידע פרטי לפי שחקן', 'Private by seat'), copy(isHebrew, 'השרת מחזיר לכל שחקן רק את המידע שהוא רשאי לראות ומשתמש בגרסאות חדר כדי להתמודד עם מהלכים מתנגשים.', 'Seat-specific responses protect hidden cards, while room revisions resolve competing requests.')],
         [copy(isHebrew, 'חוקים שניתנים לשחזור', 'Reproducible rules'), copy(isHebrew, 'בוטים, סימולציות עם seed ובדיקות רגרסיה מאפשרים לשחזר מקרי קצה בלי להחליף בדיקות עם בני אדם.', 'Bots, seeded simulations and regression tests reproduce edge cases without replacing human playtests.')],
       ]} />
-      <section className="bg-white px-5 py-16 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1680px]">
+      <section className="bg-white px-[clamp(20px,5vw,72px)] py-16">
+        <div className="mx-auto max-w-[1360px]">
           <Label>{copy(isHebrew, 'סטטוס נוכחי', 'Current status')}</Label>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-black/70">{copy(isHebrew, 'המוצר נמצא בשלב Playtest פעיל. בדיקות אוטומטיות תומכות בפיתוח, אך אינן תחליף לאימות משחק מרובה משתתפים במכשירים אמיתיים. אפליקציות native והשקה מסחרית עדיין אינן מוצגות כיכולות שהושלמו.', 'An active playtest product. Automated checks support development, but do not replace real-device multiplayer acceptance. Native apps and commercial release are not presented as completed work.')}</p>
           <a href="https://github.com/CartShift/pileheads/blob/main/docs/CASE-STUDY.md" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold underline underline-offset-4">{copy(isHebrew, 'למסמך ההנדסי בריפו', 'Read the engineering case study')} <ArrowUpRight className="size-4" /></a>
@@ -1008,22 +998,22 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
 function ProjectCredits({ project, isHebrew, tone, lead }: { project: PortfolioShowcaseProject; isHebrew: boolean; tone: 'light' | 'dark'; lead: string }) {
   const dark = tone === 'dark';
   return (
-    <section className={`${dark ? 'bg-[#171719] text-white' : 'bg-[#f7f5f0] text-[#171719]'} px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28`}>
-      <div className="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[.45fr_1fr] lg:gap-20">
+    <section className={`${dark ? 'bg-[#1f2036] text-white' : 'bg-[#f3f1f9] text-[#1f2036]'} px-[clamp(20px,5vw,72px)] py-20 sm:py-24 lg:py-28`}>
+      <div className="mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[.45fr_1fr] lg:gap-20">
         <div>
           <Label light={dark}>{copy(isHebrew, 'מה עשיתי', 'My contribution')}</Label>
-          <p className={`mt-6 max-w-lg text-2xl leading-[1.25] tracking-[-.03em] sm:text-3xl ${dark ? 'text-white/78' : 'text-black/72'}`}>{lead}</p>
+          <p className={`mt-6 max-w-lg text-2xl leading-[1.25] tracking-[-.025em] sm:text-3xl ${dark ? 'text-white/78' : 'text-black/72'}`}>{lead}</p>
         </div>
         <div>
           <p className={`text-lg leading-8 ${dark ? 'text-white/70' : 'text-black/66'}`}>{project.role}</p>
           <div className={`mt-10 flex flex-wrap gap-x-4 gap-y-3 border-t pt-6 ${dark ? 'border-white/16' : 'border-black/16'}`}>
             {project.technologies.map((technology) => (
-              <span key={technology} className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-white/58' : 'text-black/55'}`}>{technology}</span>
+              <span key={technology} className={`text-sm font-semibold ${dark ? 'text-white/70' : 'text-black/65'}`}>{technology}</span>
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            {project.repositoryUrl ? <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.14em] ${dark ? 'border-white/25 text-white hover:bg-white hover:text-black' : 'border-black/20 text-black hover:bg-black hover:text-white'} transition-colors`}><Github className="size-4" /> GitHub</a> : null}
-            {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.14em] ${dark ? 'bg-white text-black' : 'bg-[#171719] text-white'}`}>{isHebrew ? 'פתיחת המוצר' : 'Open product'} <ArrowUpRight className="size-4" /></a> : null}
+            {project.repositoryUrl ? <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold ${dark ? 'border-white/25 text-white hover:bg-white hover:text-black' : 'border-black/20 text-black hover:bg-black hover:text-white'} transition-colors`}><Github className="size-4" /> GitHub</a> : null}
+            {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${dark ? 'bg-white text-black' : 'bg-[#1f2036] text-white'}`}>{isHebrew ? 'פתיחת המוצר' : 'Open product'} <ArrowUpRight className="size-4" /></a> : null}
           </div>
         </div>
       </div>
@@ -1033,8 +1023,8 @@ function ProjectCredits({ project, isHebrew, tone, lead }: { project: PortfolioS
 
 function NextProject({ nextProject, projectBasePath, isHebrew }: { nextProject: PortfolioShowcaseProject; projectBasePath: string; isHebrew: boolean }) {
   return (
-    <a href={`${projectBasePath}/${nextProject.slug}`} className="group block bg-[#0f0f11] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-      <div className="mx-auto max-w-[1680px]">
+    <a href={`${projectBasePath}/${nextProject.slug}`} className="group block bg-[#15162a] px-[clamp(20px,5vw,72px)] py-20 text-white sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1360px]">
         <div className="flex items-center justify-between border-b border-white/18 pb-5">
           <Label light>{nextProject.number} · {isHebrew ? 'הפרויקט הבא' : 'Next project'}</Label>
           <span className="flex size-11 items-center justify-center rounded-full border border-white/22 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
@@ -1042,9 +1032,9 @@ function NextProject({ nextProject, projectBasePath, isHebrew }: { nextProject: 
           </span>
         </div>
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_.38fr] lg:items-end">
-          <h2 className="text-[17vw] font-medium leading-[.74] tracking-[-.078em] text-white sm:text-[10vw] lg:text-[7.5vw] xl:text-[7.5rem]" dir="ltr">{nextProject.title}</h2>
+          <h2 className="text-[17vw] font-medium leading-[.96] tracking-[-.035em] text-white sm:text-[10vw] lg:text-[7.5vw] xl:text-[7.5rem]" dir="ltr">{nextProject.title}</h2>
           <div className="border-t border-white/16 pt-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/48">{nextProject.descriptor}</p>
+            <p className="text-sm font-semibold text-white/70">{nextProject.descriptor}</p>
             <p className="mt-4 text-base leading-7 text-white/68">{nextProject.summary}</p>
           </div>
         </div>
@@ -1053,13 +1043,12 @@ function NextProject({ nextProject, projectBasePath, isHebrew }: { nextProject: 
   );
 }
 
-export default function ProjectShowcase({ project, nextProject, locale, projectBasePath = `/${locale}/portfolio` }: Props) {
+export default function ProjectShowcase({ project, nextProject, locale, email, projectBasePath = `/${locale}/portfolio` }: Props) {
   const isHebrew = locale === 'he';
   const reduceMotion = useReducedMotion();
   const [activeMedia, setActiveMedia] = useState<ShowcaseMedia | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
-  const portfolioHref = `${locale === 'he' ? '/he' : ''}/work`;
 
   useEffect(() => {
     if (!activeMedia) return;
@@ -1092,14 +1081,14 @@ export default function ProjectShowcase({ project, nextProject, locale, projectB
     };
   }, [activeMedia]);
 
-  const reveal: MotionProps = reduceMotion
-    ? { initial: false }
-    : {
-        initial: { opacity: 0, y: 32 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.12 },
-        transition: { duration: 0.68, ease },
-      };
+  // Movement only, never opacity: the server HTML must be readable before, or without, hydration.
+  // MotionConfig below removes the movement for people who prefer reduced motion.
+  const reveal: MotionProps = {
+    initial: { y: 32 },
+    whileInView: { y: 0 },
+    viewport: { once: true, amount: 0.12 },
+    transition: { duration: 0.68, ease },
+  };
 
   const themeStyle = {
     '--project-accent': project.accent,
@@ -1109,8 +1098,9 @@ export default function ProjectShowcase({ project, nextProject, locale, projectB
   const storyProps = { project, isHebrew, reveal, onOpen: setActiveMedia };
 
   return (
-    <main data-project={project.slug} dir={isHebrew ? 'rtl' : 'ltr'} style={themeStyle} className="overflow-x-clip bg-[#eceae5] text-[#171719] selection:bg-black selection:text-white">
-      <SharedHeader project={project} locale={locale} isHebrew={isHebrew} />
+    <MotionConfig reducedMotion="user">
+    <main data-project={project.slug} dir={isHebrew ? 'rtl' : 'ltr'} style={themeStyle} className="overflow-x-clip bg-[#e9e5f4] text-[#1f2036] selection:bg-black selection:text-white">
+      <V5Navigation locale={isHebrew ? 'he' : 'en'} section="work" path={`/work/${project.slug}`} />
 
       {project.slug === 'starlinker' ? <StarLinkerStory {...storyProps} /> : null}
       {project.slug === 'pileheads' ? <PileheadsStory {...storyProps} /> : null}
@@ -1121,12 +1111,9 @@ export default function ProjectShowcase({ project, nextProject, locale, projectB
 
       {nextProject ? <NextProject nextProject={nextProject} projectBasePath={projectBasePath} isHebrew={isHebrew} /> : null}
 
-      <footer className="bg-[#0f0f11] px-5 py-6 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-[1680px] items-center justify-between border-t border-white/12 pt-6 text-[8px] font-semibold uppercase tracking-[0.16em] text-white/52 sm:text-[9px]">
-          <a href={portfolioHref} className="inline-flex items-center gap-2 transition-colors hover:text-white"><ArrowLeft className={`size-3.5 ${isHebrew ? 'rotate-180' : ''}`} />{isHebrew ? 'כל הפרויקטים' : 'All projects'}</a>
-          <span>Yotam Faraggi © 2026</span>
-        </div>
-      </footer>
+      <div className="yf-page yf-page--embed" dir={isHebrew ? 'rtl' : 'ltr'}>
+        <ContactBand locale={isHebrew ? 'he' : 'en'} email={email} />
+      </div>
 
       <AnimatePresence>
         {activeMedia ? (
@@ -1139,5 +1126,6 @@ export default function ProjectShowcase({ project, nextProject, locale, projectB
         ) : null}
       </AnimatePresence>
     </main>
+    </MotionConfig>
   );
 }
