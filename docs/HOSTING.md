@@ -47,9 +47,8 @@ canonical-identical to the current site.
 - Create a dedicated Vercel project from this repo; no plan upgrade.
 - Set only the env vars in `.env.example` that are needed. AI/voice stay
   off unless explicitly configured.
-- Keep the temporary Vercel URL out of search indexes: preview deployments
-  are noindex by `app/robots.ts`; do not set `NEXT_PUBLIC_ALLOW_INDEXING`
-  until the personal domain is live.
+- Pages are always indexable. Vercel marks preview deployments `noindex`, and
+  canonicals point search engines at `NEXT_PUBLIC_SITE_URL`.
 - The build generates the static CV PDFs (`prebuild`), so the deployment
   needs no manual PDF step. `@sparticuz/chromium` is traced into the
   `/api/cv/render` function via `outputFileTracingIncludes`.

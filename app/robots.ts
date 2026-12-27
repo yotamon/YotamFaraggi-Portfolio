@@ -1,21 +1,16 @@
 import { MetadataRoute } from 'next';
-import { siteOrigin, siteUrl, basePath, allowIndexing } from '@/config/site';
+import { siteOrigin, siteUrl, basePath } from '@/config/site';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  // Temporary deployments must not be indexed before the owner activates
-  // the personal domain (Phase 9/11). Set NEXT_PUBLIC_ALLOW_INDEXING=true
-  // only at domain activation.
-  if (!allowIndexing) {
-    return { rules: [{ userAgent: '*', disallow: '/' }] };
-  }
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: [`${basePath}/api/`, `${basePath}/_next/`],
+        // /_next/ stays crawlable: search engines need its styles and images to render pages.
+        disallow: [`${basePath}/api/`],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

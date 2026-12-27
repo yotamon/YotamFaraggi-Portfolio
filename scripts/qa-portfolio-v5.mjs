@@ -74,10 +74,7 @@ async function main() {
         const response = await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 30_000 });
         assert(response && [200, 304].includes(response.status()), name + ': bad HTTP status ' + response?.status());
         assert(await page.$('h1'), name + ': missing h1');
-        // Indexing is opt-in per deployment (NEXT_PUBLIC_ALLOW_INDEXING), so only assert it when asked.
-        if (process.env.V5_QA_EXPECT_INDEXED === '1') {
-          assert(!(await page.$('meta[name="robots"][content*="noindex"]')), name + ': personal portfolio unexpectedly noindex');
-        }
+        assert(!(await page.$('meta[name="robots"][content*="noindex"]')), name + ': personal portfolio unexpectedly noindex');
         const canonical = await page.$eval('link[rel="canonical"]', element => element.getAttribute('href'));
         assert(canonical?.endsWith(path === '/' ? '' : path), name + ': wrong canonical URL ' + canonical);
         if (test.page === 'work' || test.page.startsWith('work/')) {

@@ -6,7 +6,7 @@ import cvMessages from '@/messages/src/en/cv.json';
 import { routing } from '@/i18n/routing';
 import ProjectShowcase from './ProjectShowcase';
 import './project-showcase.css';
-import { siteUrl as configuredSiteUrl, allowIndexing } from '@/config/site';
+import { siteUrl as configuredSiteUrl } from '@/config/site';
 import {
   getNextPortfolioShowcase,
   getPortfolioShowcase,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    robots: { index: allowIndexing, follow: allowIndexing },
+    robots: { index: true, follow: true },
     alternates: {
       canonical: `${siteUrl}/${locale}/portfolio/${slug}`,
       languages: {

@@ -99,5 +99,5 @@ and their tests, to preserve the full CV/portfolio system.
 
 Google Analytics loads only with `NEXT_PUBLIC_GA_ID` and existing consent
 behavior (`components/analytics`, `lib/analytics-consent.ts`) is preserved.
-Preview deployments are `noindex` until `NEXT_PUBLIC_ALLOW_INDEXING=true`
-at domain activation.
+Pages are always indexable; there is no switch. Vercel itself marks preview
+deployments `noindex`.
