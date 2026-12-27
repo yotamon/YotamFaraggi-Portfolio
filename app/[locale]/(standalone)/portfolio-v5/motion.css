@@ -1,0 +1,37 @@
+/* Page transition and reading progress, driven by PortfolioMotion.tsx. */
+.v5-motion-root { position: relative; isolation: isolate; }
+.v5-transition-wipe {
+  position: fixed; inset: 0; z-index: 300; overflow: hidden; pointer-events: none;
+  background: linear-gradient(115deg, #8fe3c6, #a9cdf2 34%, #b7a6ee 66%, #f3b9d0);
+  transform: translate3d(0, 101%, 0); visibility: hidden;
+}
+.v5-transition-wipe--cover {
+  visibility: visible; pointer-events: auto; transform: none;
+  transition: transform .27s cubic-bezier(.6, 0, .3, 1);
+}
+.v5-transition-wipe--reveal {
+  visibility: visible; transform: translate3d(0, -101%, 0);
+  transition: transform .44s cubic-bezier(.6, 0, .2, 1), visibility 0s .44s;
+}
+.v5-scroll-progress {
+  position: fixed; z-index: 190; inset-block-start: 0; inset-inline: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #8fe3c6, #a9a0ee, #f3b9d0);
+  transform: scaleX(0); transform-origin: left center;
+}
+.v5-scroll-progress--rtl { transform-origin: right center; }
+
+/* The hero arrives once, as one sequence. */
+@keyframes yf-rise { from { opacity: 0; transform: translate3d(0, 34px, 0); } }
+@keyframes yf-portrait-in { from { opacity: 0; transform: translate3d(0, 60px, 0) scale(.97); } }
+@keyframes yf-drift { from { translate: 0 -13px; } to { translate: 0 14px; } }
+.yf-hero h1 span { animation: yf-rise .8s cubic-bezier(.16, 1, .3, 1) both; }
+.yf-hero h1 span:last-child { animation-delay: .08s; }
+.yf-hero-text { animation: yf-rise .8s .2s cubic-bezier(.16, 1, .3, 1) both; }
+.yf-hero-portrait { animation: yf-portrait-in 1s .05s cubic-bezier(.16, 1, .3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-motion-root *, .v5-motion-root *::before, .v5-motion-root *::after {
+    animation: none !important; transition: none !important;
+  }
+  .v5-transition-wipe { display: none; }
+}

@@ -57,9 +57,12 @@ async function main() {
   const failures = [];
   try {
     for (const test of cases.filter(test => process.env.V5_QA_WORK_ONLY !== '1' || test.page === 'work' || test.page.startsWith('work/'))) {
-      const path = '/' + test.locale + '/yotam' + (test.page ? '/' + test.page : '');
+      const path = (test.locale === 'he' ? '/he' : '') + (test.page ? '/' + test.page : '') || '/';
       const name = test.locale + '-' + (test.page || 'home').replaceAll('/', '-') + '-' + (test.mobile ? 'mobile' : 'desktop');
+      // A saved language preference redirects unprefixed URLs, so each case starts without cookies.
+      // Separate browser contexts are not an option: this Chromium build runs in a single process.
       const page = await browser.newPage();
+      await browser.deleteCookie(...await browser.cookies());
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       page.setDefaultTimeout(8_000);
@@ -73,7 +76,7 @@ async function main() {
         assert(await page.$('h1'), name + ': missing h1');
         assert(!(await page.$('meta[name="robots"][content*="noindex"]')), name + ': personal portfolio unexpectedly noindex');
         const canonical = await page.$eval('link[rel="canonical"]', element => element.getAttribute('href'));
-        assert(canonical?.endsWith(path), name + ': wrong canonical URL ' + canonical);
+        assert(canonical?.endsWith(path === '/' ? '' : path), name + ': wrong canonical URL ' + canonical);
         if (test.page === 'work' || test.page.startsWith('work/')) {
           const dir = await page.$eval('main', element => element.getAttribute('dir'));
           assert(dir === (test.locale === 'he' ? 'rtl' : 'ltr'), name + ': wrong reading direction');
@@ -88,9 +91,8 @@ async function main() {
         const width = await page.evaluate(() => document.documentElement.scrollWidth);
         assert(width <= test.width + 1, name + ': horizontal overflow ' + width + ' > ' + test.width);
         if (test.page === 'work') {
-          assert((await page.$$('.work-exhibit')).length === 6, name + ': expected six product exhibits');
-          assert((await page.$$('.work-exhibit--featured')).length === 2, name + ': expected two flagship products');
-          assert((await page.$$('.work-exhibit-visual .work-exhibit-image')).length === 6, name + ': missing product evidence');
+          assert((await page.$$('.yf-exhibit')).length === 6, name + ': expected six product exhibits');
+          assert((await page.$$('.yf-exhibit .yf-shot--main img')).length === 6, name + ': missing product evidence');
           assert(await page.$('[data-work-project="pileheads"] a[href="https://pileheads.com/play"]'), name + ': missing direct play link');
         }
         if (test.page?.startsWith('work/')) {
@@ -121,9 +123,9 @@ async function main() {
           }
         }
         if (test.page === 'about') {
-          const portrait = await page.$('.v5-about-portrait-image');
+          const portrait = await page.$('.yf-about-portrait img');
           assert(portrait, name + ': About portrait is missing');
-          const img = await page.$eval('.v5-about-portrait-image', el => ({
+          const img = await page.$eval('.yf-about-portrait img', el => ({
             src: el.getAttribute('src'),
             alt: el.getAttribute('alt'),
           }));
@@ -134,10 +136,10 @@ async function main() {
         }
         if (test.page === 'experience') {
           const counts = await page.evaluate(() => ({
-            recent: document.querySelectorAll('.v5-exp-timeline > li').length,
-            earlier: document.querySelectorAll('.v5-exp-early-list > li').length,
-            skills: document.querySelectorAll('.v5-exp-skill').length,
-            pdf: !!document.querySelector('.v5-exp-actions a[download]'),
+            recent: document.querySelectorAll('.yf-jobs:not(.yf-jobs--earlier) .yf-job').length,
+            earlier: document.querySelectorAll('.yf-jobs--earlier .yf-job').length,
+            skills: document.querySelectorAll('.yf-skill-list dt').length,
+            pdf: !!document.querySelector('.yf-exp-intro a[download]'),
           }));
           assert(counts.recent === 3, name + ': expected 3 detailed recent roles');
           assert(counts.earlier === 6, name + ': expected 6 earlier roles');
@@ -145,23 +147,20 @@ async function main() {
           assert(counts.pdf, name + ': missing CV download');
         }
         if (!test.page) {
-          await page.waitForSelector('.v5-immersive-title', { visible: true });
-          assert(await page.$('a[href$="/yotam/work"]'), name + ': missing work link');
-          assert(await page.$('a[href$="/yotam/about"]'), name + ': missing about link');
-          assert((await page.$$('.v5-editorial-project')).length === 6, name + ': expected six featured projects');
-          assert((await page.$$('.v5-editorial-project-visual img')).length === 6, name + ': missing product previews');
-          assert(await page.$('a[href$="/yotam/work/starlinker"]'), name + ': missing canonical case study link');
+          await page.waitForSelector('#yf-title', { visible: true });
+          assert(await page.$('a[href$="/work"]'), name + ': missing work link');
+          assert(await page.$('a[href$="/about"]'), name + ': missing about link');
+          assert((await page.$$('.yf-project, .yf-more li')).length === 6, name + ': expected six projects');
+          assert((await page.$$('.yf-project .yf-shot--main img')).length === 3, name + ': missing product previews');
+          assert(await page.$('a[href$="/work/starlinker"]'), name + ': missing canonical case study link');
           // Regression: global heading colors must never disappear against
           // editorial dark and light surfaces (also check WebKit text fill).
           const headlineContrasts = await page.evaluate(() => {
             const selectors = [
-              ['#v5-editorial-work-title', '.v5-editorial-work'],
-              ...Array.from({ length: 6 }, (_, i) => [
-                '.v5-editorial-project:nth-child(' + (i + 1) + ') .v5-editorial-project-story h3',
-                '.v5-editorial-work',
-              ]),
-              ['#v5-editorial-manifesto-title', '.v5-editorial-manifesto'],
-              ['#v5-editorial-contact-title', '.v5-editorial-outro'],
+              ['#yf-career-title', '.yf-page'],
+              ['#yf-work-title', '.yf-work'],
+              ...Array.from({ length: 3 }, (_, i) => ['.yf-project:nth-child(' + (i + 1) + ') h3', '.yf-work']),
+              ['#yf-decisions-title', '.yf-page'],
             ];
             const channels = value => {
               const match = value.match(/rgba?\(([^)]+)\)/);
@@ -192,7 +191,7 @@ async function main() {
           });
           for (const { headingSelector, ratio, error } of headlineContrasts) {
             assert(ratio >= 4.5,
-              name + ': invisible editorial heading ' + headingSelector +
+              name + ': invisible heading ' + headingSelector +
               ' (contrast ' + ratio.toFixed(2) + ', expected >= 4.5)' +
               (error ? ' ' + error : ''));
           }
@@ -205,36 +204,44 @@ async function main() {
           assert(rendering || fallbackVisible, name + ': neither WebGL nor fallback artwork is visible');
         }
         if (name === 'en-home-mobile') {
-          await page.click('.v5-menu-toggle');
-          assert(await page.evaluate(() => document.querySelector('dialog.v5-menu-panel')?.open), 'native dialog did not open');
-          const focusInDialog = await page.evaluate(() => document.querySelector('dialog.v5-menu-panel').contains(document.activeElement));
+          await page.click('.yf-menu-toggle');
+          assert(await page.evaluate(() => document.querySelector('dialog.yf-menu')?.open), 'native dialog did not open');
+          const focusInDialog = await page.evaluate(() => document.querySelector('dialog.yf-menu').contains(document.activeElement));
           assert(focusInDialog, 'modal did not receive keyboard focus');
           await page.keyboard.press('Escape');
-          assert(await page.evaluate(() => !document.querySelector('dialog.v5-menu-panel')?.open), 'Escape did not dismiss the modal');
-          const focusedTrigger = await page.evaluate(() => document.activeElement?.classList.contains('v5-menu-toggle'));
+          assert(await page.evaluate(() => !document.querySelector('dialog.yf-menu')?.open), 'Escape did not dismiss the modal');
+          const focusedTrigger = await page.evaluate(() => document.activeElement?.classList.contains('yf-menu-toggle'));
           assert(focusedTrigger, 'focus did not return to menu trigger');
-          await page.click('.v5-motion-button');
-          assert(await page.$eval('.v5-motion-button', button => button.getAttribute('aria-pressed') === 'true'), 'motion pause failed');
-          // Users can still navigate with motion paused; requestAnimationFrame is suspended.
-          await page.click('.v5-motion-button');
-          assert(await page.$eval('.v5-motion-button', button => button.getAttribute('aria-pressed') === 'false'), 'motion resume failed');
+          const pauseLabel = () => page.$eval('.yf-hero-pause', button => button.getAttribute('aria-label'));
+          await page.$eval('.yf-hero-pause', button => button.click());
+          await page.waitForFunction(() => document.querySelector('.yf-hero-pause').getAttribute('aria-label') === 'Resume motion');
+          await page.$eval('.yf-hero-pause', button => button.click());
+          await page.waitForFunction(() => document.querySelector('.yf-hero-pause').getAttribute('aria-label') === 'Pause motion');
+          assert(await pauseLabel() === 'Pause motion', 'motion resume failed');
         }
         if (screenshots) {
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
           await page.screenshot({ path: output + '/' + name + '.png', fullPage: test.page === 'work' || test.page.startsWith('work/') });
         }
         if (name === 'en-home-desktop' && process.env.V5_QA_SKIP_MOTION !== '1') {
-          await page.click('.v5-immersive-links a[href$="/work"]');
+          await page.click('.yf-nav a[href$="/work"]');
           const wipe = await page.$eval('.v5-transition-wipe', node =>
             node.classList.contains('v5-transition-wipe--cover'));
           assert(wipe, 'portfolio page transition did not start');
-          await page.waitForFunction(() => location.pathname.endsWith('/yotam/work'),
+          await page.waitForFunction(() => location.pathname.endsWith('/work'),
             { timeout: 20_000 });
           await page.waitForFunction(() => document.querySelector('.v5-transition-wipe')
             ?.classList.contains('v5-transition-wipe--idle'), { timeout: 5_000 });
-          await page.waitForSelector('.work-exhibit', { timeout: 8_000 });
-          assert((await page.evaluate(() => document.querySelectorAll('.work-exhibit').length)) > 0,
+          await page.waitForSelector('.yf-exhibit', { timeout: 8_000 });
+          assert((await page.evaluate(() => document.querySelectorAll('.yf-exhibit').length)) > 0,
             'portfolio page transition did not reveal the destination');
+        }
+        if (name === 'he-work-desktop' || name === 'he-work-starlinker-desktop') {
+          // Regression: a saved Hebrew preference must not send the English link back to Hebrew.
+          await page.click('.yf-language');
+          await page.waitForFunction(path => location.pathname === path &&
+            document.querySelector('main')?.getAttribute('dir') === 'ltr',
+            { timeout: 15_000 }, '/' + test.page);
         }
         assert(errors.length === 0, name + ': uncaught errors: ' + errors.join(', '));
         console.log('PASS ' + name + ' HTTP ' + response.status() + ' / width ' + width + 'px');

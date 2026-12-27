@@ -31,6 +31,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 307);
   }
 
+  // Share images keep their locale segment. Stripping it, as page URLs do, sends link
+  // previews into a redirect loop, so LinkedIn and others would show no image.
+  if (/^\/(?:en|he)\/(?:.+\/)?(?:opengraph|twitter)-image/.test(unbased)) {
+    return NextResponse.next();
+  }
+
   return handleI18nRouting(request);
 }
 

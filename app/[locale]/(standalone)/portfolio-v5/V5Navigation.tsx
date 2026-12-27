@@ -2,108 +2,80 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+import { withBasePath } from '@/config/site';
+import { CV_STATIC_DOWNLOAD_PATH } from '@/lib/cv/cv-static';
 import { translations, type PortfolioV5Locale } from './v5-copy';
 
 type Section = 'work' | 'experience' | 'about' | 'contact';
 type Props = {
   locale: PortfolioV5Locale;
   section?: Section;
-  motionPaused?: boolean;
-  onToggleMotion?: () => void;
+  /** Locale-free path of the current page when it is deeper than its section. */
+  path?: string;
 };
 
-export default function V5Navigation({ locale, section, motionPaused = false, onToggleMotion }: Props) {
+const sections: Section[] = ['work', 'experience', 'about', 'contact'];
+
+export default function V5Navigation({ locale, section, path = section ? '/' + section : '' }: Props) {
   const t = translations[locale];
   const isHebrew = locale === 'he';
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const homeHref = locale === 'he' ? '/he' : '';
+  const homeHref = isHebrew ? '/he' : '';
   const otherLocale = isHebrew ? 'en' : 'he';
-  const languageHref = (otherLocale === 'he' ? '/he' : '') + (section ? '/' + section : '/');
-  const navigation = [
-    { label: t.home, href: homeHref || '/', number: '01' },
-    { label: t.work, href: homeHref + '/work', number: '02' },
-    { label: t.experience, href: homeHref + '/experience', number: '03' },
-    { label: t.about, href: homeHref + '/about', number: '04' },
-    { label: t.contact, href: homeHref + '/contact', number: '05' },
-  ];
+  // English links keep the /en prefix here: the proxy then saves the new preference. An
+  // unprefixed link would be sent straight back to Hebrew by the saved one.
+  const languageHref = `/${otherLocale}${path}`;
+  const cvHref = withBasePath(CV_STATIC_DOWNLOAD_PATH);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (menuOpen && !dialog.open) {
-      dialog.showModal();
-      dialog.querySelector<HTMLButtonElement>('.v5-panel-close')?.focus({ preventScroll: true });
-    } else if (!menuOpen && dialog.open) {
-      dialog.close();
-      toggleRef.current?.focus({ preventScroll: true });
-    }
+    // Native modal dialogs contain focus, close on Escape and restore focus to the opener.
+    if (menuOpen && !dialog.open) dialog.showModal();
+    else if (!menuOpen && dialog.open) dialog.close();
   }, [menuOpen]);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    return () => {
-      if (dialog?.open) dialog.close();
-    };
-  }, []);
+  const links = sections.map(item => (
+    <Link key={item} href={`${homeHref}/${item}`} prefetch={false}
+      onClick={() => setMenuOpen(false)}
+      aria-current={section === item ? 'page' : undefined}>
+      {t[item]}
+    </Link>
+  ));
 
   return (
-    <>
-      <header className="v5-header">
-        <Link className="v5-brand" href={homeHref || '/'} prefetch={false}
-          aria-label={isHebrew ? 'יותם פרג׳י - ראשי' : 'Yotam Faraggi - Home'}
-          aria-current={section ? undefined : 'page'}>
-          <span className="v5-brand-mark" aria-hidden="true">yf<span>✳</span></span>
-          <span className="v5-brand-name">YOTAM<br />FARAGGI</span>
+    <header className="yf-header">
+      <div className="yf-wrap yf-header-bar">
+        <Link className="yf-brand" href={homeHref || '/'} prefetch={false} aria-current={section ? undefined : 'page'}>
+          {t.name}
         </Link>
-        <div className="v5-header-controls">
-          <Link className="v5-language-link" href={languageHref} prefetch={false}
+        <nav className="yf-nav" aria-label={t.menuNav}>{links}</nav>
+        <div className="yf-header-end">
+          <Link className="yf-language" href={languageHref} prefetch={false}
             hrefLang={otherLocale} lang={otherLocale} aria-label={t.switchLanguage}>
-            {isHebrew ? 'EN' : 'HE'}
+            {isHebrew ? 'EN' : 'עב'}
           </Link>
-          {onToggleMotion && (
-            <button className="v5-motion-button" type="button"
-              aria-label={motionPaused ? t.motionOff : t.motionOn} aria-pressed={motionPaused}
-              onClick={onToggleMotion} title={motionPaused ? t.motionOff : t.motionOn}>
-              <span className={'v5-motion-indicator' + (motionPaused ? ' v5-motion-indicator--off' : '')}
-                aria-hidden="true" />
-              <span className="v5-motion-label">{isHebrew ? 'תנועה' : 'Motion'}</span>
-            </button>
-          )}
-          <button className="v5-menu-toggle" type="button" ref={toggleRef}
-            aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen}
-            aria-haspopup="dialog" aria-controls="v5-navigation-dialog"
-            onClick={() => setMenuOpen(open => !open)}>
-            <span>{menuOpen ? t.close : t.menu}</span>
-            <span className={'v5-menu-icon' + (menuOpen ? ' v5-menu-icon--open' : '')}
-              aria-hidden="true"><i /><i /></span>
+          <a className="yf-button yf-button--small" href={cvHref} download>{t.downloadCv}</a>
+          <button className="yf-menu-toggle" type="button" aria-label={t.menu} aria-expanded={menuOpen}
+            aria-haspopup="dialog" aria-controls="yf-menu" onClick={() => setMenuOpen(true)}>
+            <Menu size={24} aria-hidden="true" />
           </button>
         </div>
-      </header>
+      </div>
 
-      <dialog id="v5-navigation-dialog" className="v5-menu-panel" ref={dialogRef}
-        aria-label={t.menuNav}
-        onClose={() => setMenuOpen(false)}
-        onCancel={() => setMenuOpen(false)}>
-        <button className="v5-panel-close" type="button"
-          onClick={() => setMenuOpen(false)}>{t.close} <span aria-hidden="true">×</span>
+      <dialog id="yf-menu" className="yf-menu" ref={dialogRef} aria-label={t.menuNav} onClose={() => setMenuOpen(false)}>
+        <button className="yf-menu-close" type="button" aria-label={t.close} onClick={() => setMenuOpen(false)}>
+          <X size={26} aria-hidden="true" />
         </button>
         <nav aria-label={t.menuNav}>
-          {navigation.map(item => (
-            <Link key={item.href} href={item.href} prefetch={false}
-              onClick={() => setMenuOpen(false)}
-              aria-current={section
-                ? (item.href.endsWith('/' + section) ? 'page' : undefined)
-                : (item.href === homeHref ? 'page' : undefined)}>
-              <span className="v5-menu-number">{item.number}</span>
-              <span>{item.label}</span>
-              <span aria-hidden="true" className="v5-menu-arrow">↗</span>
-            </Link>
-          ))}
+          <Link href={homeHref || '/'} prefetch={false} onClick={() => setMenuOpen(false)}
+            aria-current={section ? undefined : 'page'}>{t.home}</Link>
+          {links}
         </nav>
-        <p>© {new Date().getFullYear()} · Yotam Faraggi</p>
+        <a className="yf-button yf-button--light" href={cvHref} download>{t.downloadCv}</a>
       </dialog>
-    </>
+    </header>
   );
 }

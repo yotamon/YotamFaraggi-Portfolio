@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import cvMessages from '@/messages/src/en/cv.json';
 import {
   getPortfolioShowcase,
   getNextPortfolioShowcase,
@@ -9,7 +10,7 @@ import {
 } from '@/lib/portfolio-showcase';
 import ProjectShowcase from '../../portfolio/[slug]/ProjectShowcase';
 import '../../portfolio/[slug]/project-showcase.css';
-import { siteUrl as configuredSiteUrl, allowIndexing } from '@/config/site';
+import { siteUrl as configuredSiteUrl } from '@/config/site';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'x-default': site + '/work/' + slug,
       },
     },
-    robots: { index: allowIndexing, follow: allowIndexing },
+    robots: { index: true, follow: true },
     openGraph: {
       title: project.title + ' | Yotam Faraggi',
       description: project.summary,
@@ -87,7 +88,7 @@ export default async function PersonalProjectCaseStudy({ params }: Props) {
       <ProjectShowcase
         project={project}
         nextProject={nextProject}
-        locale={language}
+        locale={language} email={cvMessages.cv.email}
         projectBasePath={(language === 'he' ? '/he' : '') + '/work'}
       />
     </>

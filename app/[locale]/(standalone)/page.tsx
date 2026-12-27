@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PortfolioV5 from './portfolio-v5/PortfolioV5';
-import { siteUrl as configuredSiteUrl, allowIndexing } from '@/config/site';
+import { siteUrl as configuredSiteUrl } from '@/config/site';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
-    robots: { index: allowIndexing, follow: allowIndexing },
+    robots: { index: true, follow: true },
     alternates: {
       canonical: `${siteUrl}${locale === 'he' ? '/he' : ''}`,
       languages: {

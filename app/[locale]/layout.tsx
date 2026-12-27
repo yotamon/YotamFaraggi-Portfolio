@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { RadixProvider } from '@/components/providers/RadixProvider';
-import { siteUrl, withBasePath, allowIndexing } from '@/config/site';
+import { siteUrl, withBasePath } from '@/config/site';
 import { GoogleAnalytics } from '@next/third-parties/google';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
@@ -61,11 +61,11 @@ export async function generateMetadata({
       images: [`${siteUrl}/images/portfolio-v2/hero-art.webp`],
     },
     robots: {
-      index: allowIndexing,
-      follow: allowIndexing,
+      index: true,
+      follow: true,
       googleBot: {
-        index: allowIndexing,
-        follow: allowIndexing,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
