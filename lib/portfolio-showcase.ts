@@ -585,7 +585,7 @@ const projects: LocalizedProject[] = [
       summary: 'Eight generations of my family, from an interpreter at the French consulate in Salonica in 1778 to today, in one tree you can fly through.',
       audience: 'My family, and anyone curious how a scattered archive can become something you want to explore.',
       role: 'Concept and product direction · Built with Claude',
-      highlights: ['179 people and 31 cited sources', 'Every inferred family link is marked', 'Portraits, timeline, map and story in two languages'],
+      highlights: ['179 people and 38 cited sources', 'Every inferred family link is marked', 'Portraits, timeline, map and story in two languages'],
     },
     he: {
       descriptor: 'היסטוריה משפחתית אינטראקטיבית',
@@ -593,7 +593,7 @@ const projects: LocalizedProject[] = [
       summary: 'שמונה דורות של המשפחה שלי, ממתורגמן בקונסוליה הצרפתית בסלוניקי ב־1778 ועד היום, בעץ אחד שאפשר לטוס בו.',
       audience: 'למשפחה שלי, ולמי שסקרן לראות איך ארכיון מפוזר הופך למשהו שרוצים לחקור.',
       role: 'קונספט והובלת מוצר · נבנה עם Claude',
-      highlights: ['179 אנשים ו־31 מקורות', 'כל קשר משפחתי משוער מסומן', 'דיוקנאות, ציר זמן, מפה וסיפור בשתי שפות'],
+      highlights: ['179 אנשים ו־38 מקורות', 'כל קשר משפחתי משוער מסומן', 'דיוקנאות, ציר זמן, מפה וסיפור בשתי שפות'],
     },
   },
 ];
