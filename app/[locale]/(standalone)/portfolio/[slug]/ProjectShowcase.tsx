@@ -995,6 +995,57 @@ function PileheadsStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
   );
 }
 
+function FaraggiFamilyStory({ project, isHebrew, reveal, onOpen }: StoryProps) {
+  const [person, album, places] = project.gallery;
+  const href = `${project.liveUrl}?lang=${isHebrew ? 'he' : 'en'}`;
+  const parts: Array<{ media: ShowcaseMedia | undefined; title: string; body: string }> = [
+    { media: person, title: copy(isHebrew, 'כל קשר אומר עד כמה הוא בטוח.', 'Every link says how certain it is.'), body: copy(isHebrew, 'הרשימה שעליה בנוי העץ נותנת לכל אדם רק את שם אביו. קשרים ששוחזרו מסומנים בקו מקווקו, והכרטיס מסביר על מה הם נשענים.', 'The list behind the tree gives only each person’s father by name. Reconstructed links get a dashed line, and the card explains what they rest on.') },
+    { media: album, title: copy(isHebrew, 'פנים לשמות.', 'Faces for the names.'), body: copy(isHebrew, 'דיוקנאות של בני המשפחה נמצאו בספרייה הדיגיטלית של כל ישראל חברים. כל תצלום מוצג עם שם הצלם, התאריך וקישור לארכיון.', 'Portraits of the family turned up in the digital library of the Alliance Israélite Universelle. Each one is shown with its photographer, date and a link to the archive.') },
+    { media: places, title: copy(isHebrew, 'מסלוניקי לחיפה.', 'From Salonica to Haifa.'), body: copy(isHebrew, 'המפה מציגה את הנדודים של כל הענפים, או רק את הקו הישיר: סלוניקי, סרס, קומוטיני, סופיה וחיפה.', 'The map shows where every branch went, or only the direct line: Salonica, Serres, Komotini, Sofia and Haifa.') },
+  ];
+
+  return (
+    <>
+      <section className="bg-[#f6f7f5] px-[clamp(20px,5vw,72px)] pb-16 pt-16 text-[#1a201c] sm:pb-24">
+        <div className="mx-auto max-w-[1360px]">
+          <Label>{project.number} · {project.status}</Label>
+          <h1 className="mt-10 max-w-[12ch] text-[14vw] font-medium leading-[.96] tracking-[-.035em] sm:text-[9vw] lg:text-[7vw] xl:text-[7rem]">
+            {copy(isHebrew, 'משפחת פרג׳י', 'The Faraggi Family')}
+          </h1>
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
+            <p className="max-w-2xl text-xl leading-8 text-black/68 sm:text-2xl sm:leading-9">{project.summary}</p>
+            <a href={href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#b4461f] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1a201c]">
+              {copy(isHebrew, 'לעץ המשפחה', 'Open the family tree')} <ArrowUpRight className="size-4 rtl:-scale-x-100" />
+            </a>
+          </div>
+          {project.hero && <div className="mt-14"><Screen media={project.hero} onOpen={() => project.hero && onOpen(project.hero)} eager mode="bare" /></div>}
+        </div>
+      </section>
+
+      <ProjectSnapshot project={project} isHebrew={isHebrew} />
+
+      <section className="bg-white px-[clamp(20px,5vw,72px)] py-24 sm:py-32">
+        <div className="mx-auto max-w-[1360px] space-y-24 sm:space-y-32">
+          {parts.map(({ media, title, body }, index) => media && (
+            <motion.div {...reveal} key={title} className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-20">
+              <div className={index % 2 ? 'lg:order-2' : ''}>
+                <h2 className="max-w-[13ch] text-4xl font-medium leading-[1.02] tracking-[-.03em] sm:text-5xl">{title}</h2>
+                <p className="mt-6 max-w-lg text-lg leading-8 text-black/68">{body}</p>
+              </div>
+              <figure className={index % 2 ? 'lg:order-1' : ''}>
+                <Screen media={media} onOpen={() => onOpen(media)} mode="bare" />
+                <figcaption className="mt-4 text-sm text-black/65">{media.caption}</figcaption>
+              </figure>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <ProjectCredits project={project} isHebrew={isHebrew} tone="light" lead={copy(isHebrew, 'רציתי עץ משפחה שנעים להסתובב בו, ושאומר ביושר מה ידוע ומה משוער.', 'I wanted a family tree that is a pleasure to wander through, and honest about what is known and what is inferred.')} />
+    </>
+  );
+}
+
 function ProjectCredits({ project, isHebrew, tone, lead }: { project: PortfolioShowcaseProject; isHebrew: boolean; tone: 'light' | 'dark'; lead: string }) {
   const dark = tone === 'dark';
   return (
@@ -1108,6 +1159,7 @@ export default function ProjectShowcase({ project, nextProject, locale, email, p
       {project.slug === 'ensemblis' ? <EnsemblisStory {...storyProps} /> : null}
       {project.slug === 'wakemyway' ? <WakeMyWayStory {...storyProps} /> : null}
       {project.slug === 'cartshift-studio' ? <CartShiftStory {...storyProps} /> : null}
+      {project.slug === 'faraggi-family' ? <FaraggiFamilyStory {...storyProps} /> : null}
 
       {nextProject ? <NextProject nextProject={nextProject} projectBasePath={projectBasePath} isHebrew={isHebrew} /> : null}
 

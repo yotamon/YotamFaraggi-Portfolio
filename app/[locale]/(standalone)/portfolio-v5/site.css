@@ -150,6 +150,8 @@ a:hover > .yf-stage .yf-shot--main { transform: translate3d(-1.2%, -1.2%, 0); }
 .yf-stage[data-stage="wakemyway"] .yf-shot--main { left: 37.5%; top: 7%; }
 .yf-stage[data-stage="wakemyway"] .yf-shot--extra-1 { left: 9%; top: 20%; }
 .yf-stage[data-stage="wakemyway"] .yf-shot--extra-2 { left: 66%; top: 20%; }
+.yf-stage[data-stage="faraggi-family"] { --stage: #f0c4ac; }
+.yf-stage[data-stage="faraggi-family"] .yf-shot--main { left: 6%; top: 9%; width: 88%; }
 .yf-stage[data-stage="ensemblis"] { --stage: #2c1d3b; }
 .yf-stage[data-stage="ensemblis"] .yf-shot--main { inset: 0; width: auto; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
 

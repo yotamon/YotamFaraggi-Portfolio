@@ -12,6 +12,7 @@ const editorialCopy: Record<string, { en: string; he: string }> = {
   wakemyway: { en: 'A better beginning to the day.', he: 'התחלה טובה יותר ליום.' },
   'cartshift-studio': { en: 'The infrastructure behind a working studio.', he: 'התשתית שמפעילה סטודיו אמיתי.' },
   ensemblis: { en: 'An operating system for the independent artist.', he: 'מערכת הפעלה לאמן העצמאי.' },
+  'faraggi-family': { en: 'Eight generations you can fly through.', he: 'שמונה דורות שאפשר לטוס בהם.' },
 };
 
 function Exhibit({ project, locale }: { project: PortfolioShowcaseProject; locale: PortfolioV5Locale }) {

@@ -91,8 +91,8 @@ async function main() {
         const width = await page.evaluate(() => document.documentElement.scrollWidth);
         assert(width <= test.width + 1, name + ': horizontal overflow ' + width + ' > ' + test.width);
         if (test.page === 'work') {
-          assert((await page.$$('.yf-exhibit')).length === 6, name + ': expected six product exhibits');
-          assert((await page.$$('.yf-exhibit .yf-shot--main img')).length === 6, name + ': missing product evidence');
+          assert((await page.$$('.yf-exhibit')).length === 7, name + ': expected seven product exhibits');
+          assert((await page.$$('.yf-exhibit .yf-shot--main img')).length === 7, name + ': missing product evidence');
           assert(await page.$('[data-work-project="pileheads"] a[href="https://pileheads.com/play"]'), name + ': missing direct play link');
         }
         if (test.page?.startsWith('work/')) {

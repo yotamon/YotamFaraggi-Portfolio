@@ -1,3 +1,5 @@
+import { siteUrl } from '@/config/site';
+
 export type PortfolioLocale = 'en' | 'he';
 
 export type ShowcaseMedia = {
@@ -48,6 +50,7 @@ export const portfolioShowcaseOrder = [
   'wakemyway',
   'cartshift-studio',
   'ensemblis',
+  'faraggi-family',
 ] as const;
 
 const portfolioShowcaseRank = new Map<string, number>(
@@ -488,6 +491,109 @@ const projects: LocalizedProject[] = [
       audience: 'ללקוחות שרוכשים עבודת מוצר דיגיטלית ולצוות הסטודיו שמנהל acquisition, הצעות, delivery וקשר מתמשך.',
       role: 'Co-founder · Lead engineer · ארכיטקטורת מוצר · Full-stack',
       highlights: ['פאנלים ללידים וניתוח חנויות', 'הצעות, תשלומים ותהליכי לקוח', 'פורטל לקוחות, אוטומציה ותפעול סטודיו'],
+    },
+  },
+  {
+    base: {
+      slug: 'faraggi-family',
+      number: '07',
+      title: 'The Faraggi Family',
+      year: '2026',
+      updatedAt: '2026-12-28',
+      technologies: ['JavaScript', 'Canvas 2D', 'Bilingual RTL', 'Archival research', 'Claude'],
+      accent: '#d9693c',
+      accentSoft: '#f7d9c8',
+      liveUrl: `${siteUrl}/faraggi-family`,
+      media: {
+        en: {
+          hero: {
+            src: '/images/cv/portfolio/faraggi-tree-en.webp',
+            alt: 'Fan-shaped family tree of the Faraggi family with seven coloured branches and portraits on its rim',
+            label: 'Family tree',
+            caption: '177 people in one zoomable fan. The direct line runs through it in orange.',
+            aspect: 'wide',
+            contain: true,
+          },
+          gallery: [
+            {
+              src: '/images/cv/portfolio/faraggi-person-en.webp',
+              alt: 'Card of Vitali Faraggi beside the zoomed-in tree, with his portrait from 1900',
+              label: 'Person',
+              caption: 'Every person opens a card with sources and a note on how certain the link is.',
+              aspect: 'wide',
+              contain: true,
+            },
+            {
+              src: '/images/cv/portfolio/faraggi-album-en.webp',
+              alt: 'Album of studio portraits from Istanbul and Salonica',
+              label: 'Album',
+              caption: 'Seventeen photographs, 1880 to 1918. Bibliothèque de l’Alliance Israélite Universelle, CC BY-NC-SA 4.0.',
+              aspect: 'wide',
+              contain: true,
+            },
+            {
+              src: '/images/cv/portfolio/faraggi-map-en.webp',
+              alt: 'Map of the places where the family lived, from Salonica to Haifa',
+              label: 'Places',
+              caption: 'The family’s moves, with the direct line from Salonica to Haifa.',
+              aspect: 'wide',
+              contain: true,
+            },
+          ],
+        },
+        he: {
+          hero: {
+            src: '/images/cv/portfolio/faraggi-tree-he.webp',
+            alt: 'עץ משפחה בצורת מניפה של משפחת פרג׳י, עם שבעה ענפים צבעוניים ודיוקנאות בשוליים',
+            label: 'עץ המשפחה',
+            caption: '177 אנשים במניפה אחת שאפשר להתקרב אליה. הקו הישיר עובר בה בכתום.',
+            aspect: 'wide',
+            contain: true,
+          },
+          gallery: [
+            {
+              src: '/images/cv/portfolio/faraggi-person-he.webp',
+              alt: 'הכרטיס של ויטלי פרג׳י ליד העץ המוגדל, עם דיוקן שלו מ־1900',
+              label: 'אדם',
+              caption: 'לכל אדם יש כרטיס עם מקורות והסבר עד כמה הקשר ודאי.',
+              aspect: 'wide',
+              contain: true,
+            },
+            {
+              src: '/images/cv/portfolio/faraggi-album-he.webp',
+              alt: 'אלבום של דיוקנאות סטודיו מאיסטנבול ומסלוניקי',
+              label: 'אלבום',
+              caption: '17 תצלומים, 1880 עד 1918. Bibliothèque de l’Alliance Israélite Universelle, CC BY-NC-SA 4.0.',
+              aspect: 'wide',
+              contain: true,
+            },
+            {
+              src: '/images/cv/portfolio/faraggi-map-he.webp',
+              alt: 'מפת המקומות שבהם חיה המשפחה, מסלוניקי ועד חיפה',
+              label: 'מקומות',
+              caption: 'הנדודים של המשפחה, והקו הישיר מסלוניקי לחיפה.',
+              aspect: 'wide',
+              contain: true,
+            },
+          ],
+        },
+      },
+    },
+    en: {
+      descriptor: 'Interactive family history',
+      status: 'Live personal project',
+      summary: 'Eight generations of my family, from an interpreter at the French consulate in Salonica in 1778 to today, in one tree you can fly through.',
+      audience: 'My family, and anyone curious how a scattered archive can become something you want to explore.',
+      role: 'Concept and product direction · Built with Claude',
+      highlights: ['177 people and 23 cited sources', 'Every inferred family link is marked', 'Portraits, timeline, map and story in two languages'],
+    },
+    he: {
+      descriptor: 'היסטוריה משפחתית אינטראקטיבית',
+      status: 'פרויקט אישי באוויר',
+      summary: 'שמונה דורות של המשפחה שלי, ממתורגמן בקונסוליה הצרפתית בסלוניקי ב־1778 ועד היום, בעץ אחד שאפשר לטוס בו.',
+      audience: 'למשפחה שלי, ולמי שסקרן לראות איך ארכיון מפוזר הופך למשהו שרוצים לחקור.',
+      role: 'קונספט והובלת מוצר · נבנה עם Claude',
+      highlights: ['177 אנשים ו־23 מקורות', 'כל קשר משפחתי משוער מסומן', 'דיוקנאות, ציר זמן, מפה וסיפור בשתי שפות'],
     },
   },
 ];

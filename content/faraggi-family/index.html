@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>The Faraggi family</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eight generations of a Sephardic family from Salonica and Serres: an interactive family tree with portraits, a timeline, a map and the story behind them.">
+<link rel="canonical" href="{{site}}/faraggi-family">
+<link rel="icon" href="{{base}}/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Faraggi family">
+<meta property="og:description" content="Eight generations of a Sephardic family from Salonica and Serres: an interactive tree with portraits, a timeline, a map and the story behind them.">
+<meta property="og:url" content="{{site}}/faraggi-family">
+<meta property="og:image" content="{{site}}/faraggi-family/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="{{base}}/faraggi-family/style.css">
+</head>
+<body class="home">
+<main>
+<section class="view on" id="v-tree"><canvas id="fan" tabindex="0"></canvas><div id="hero"><h1></h1><p></p><div class="keys"><span><i></i><span class="k1"></span></span><span><i class="k2i"></i><span class="k2"></span></span></div></div></section>
+<section class="view page" id="v-album"></section>
+<section class="view page" id="v-timeline"></section>
+<section class="view" id="v-places" style="background:var(--sea)"><canvas id="map" tabindex="0"></canvas><p id="nomap"></p></section>
+<section class="view page" id="v-story"></section>
+</main>
+<div id="brandp" class="pill"><button id="brand" data-v="tree"></button></div>
+<div id="top" class="pill"><a id="home" href="{{base}}/work/faraggi-family" data-en="{{base}}/work/faraggi-family" data-he="{{base}}/he/work/faraggi-family"></a><button id="find" data-a="search"></button><button id="lang" data-a="lang"></button></div>
+<nav id="nav" class="pill"><button data-v="tree"></button><button data-v="album"></button><button data-v="timeline"></button><button data-v="places"></button><button data-v="story"></button></nav>
+<div id="ctl" class="pill"><button class="go" data-a="walk"></button><button data-a="out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-a="in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button data-a="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+<div id="tip"></div>
+<div id="walk" role="region" aria-live="polite"></div>
+<aside id="panel"></aside>
+<dialog id="dlg"></dialog>
+<dialog id="box"></dialog>
+<noscript>This family tree needs JavaScript.</noscript>
+<script src="{{base}}/faraggi-family/data.js"></script>
+<script src="{{base}}/faraggi-family/app.js"></script>
+</body>
+</html>

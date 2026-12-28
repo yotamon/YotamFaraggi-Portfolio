@@ -12,7 +12,19 @@ describe('personal portfolio showcase data', () => {
       'wakemyway',
       'cartshift-studio',
       'ensemblis',
+      'faraggi-family',
     ]);
+  });
+
+  it('links the family tree to its page on this site and credits the archive', () => {
+    for (const locale of ['en', 'he'] as const) {
+      const project = getPortfolioShowcases(locale).find(item => item.slug === 'faraggi-family');
+      expect(project?.liveUrl).toMatch(/\/faraggi-family$/);
+      expect(project?.gallery.some(media => media.caption.includes('CC BY-NC-SA'))).toBe(true);
+    }
+    for (const file of ['app.js', 'data.js', 'land.js', 'style.css', 'og.jpg']) {
+      expect(existsSync(join(process.cwd(), 'public/faraggi-family', file)), file).toBe(true);
+    }
   });
 
   it('exposes complete proof metadata for every project', () => {

@@ -30,5 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...localized('/about', 0.8),
     ...localized('/contact', 0.8),
     ...projects.flatMap(project => localized(`/work/${project.slug}`, 0.8)),
+    { url: `${siteUrl}/faraggi-family`, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }

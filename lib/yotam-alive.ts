@@ -54,6 +54,7 @@ export function guidedPortfolioAnswer(question: string, locale: AliveLocale): Al
     (project.slug === 'rightflow' && /document|verification|pension|מסמכ|אימות|פנסי/.test(q)) ||
     (project.slug === 'starlinker' && /\b(ai|agent|graph|agents)\b|סוכן|בינה|ארכיטקטור|architecture/.test(q)) ||
     (project.slug === 'ensemblis' && /music|artist|release|מוזיק|אמנ/.test(q)) ||
+    (project.slug === 'faraggi-family' && /family tree|genealogy|ancest|עץ משפחה|שורשים|גנאלוגי/.test(q)) ||
     (project.slug === 'cartshift-studio' && /commerce|shopify|business|מסחר|חנות/.test(q))
   );
   if (found) {
