@@ -38,7 +38,7 @@ const branchOf = p => { let i = 0; while (p && i++ < 40) { if (BRANCH[p.f]) retu
 const photo = id => PHOTOS.find(p => p.id === id), photosOf = id => PHOTOS.filter(p => p.who[0] === id).concat(PHOTOS.filter(p => p.who.slice(1).includes(id)));
 
 /* fan layout */
-const N = [], AT = new Map(), RIM = [], A0 = -Math.PI * 1.07, A1 = Math.PI * .07, R0 = 84, RB = 96, RW = 116, FR = 56; let BOX;
+const N = [], AT = new Map(), RIM = [], A0 = -Math.PI * 1.07, A1 = Math.PI * .07, R0 = 84, RB = 96, RW = 116, FR = 56; let BOX, EDGE;
 (() => {
   const leaf = new Map(), W = (id, deep) => { if (deep > 30) return 1; let w = 0; for (const k of KIDS.get(id) || []) w += W(k.id, deep + 1); w = w || (id === 'yotam' ? 3.4 : 1); leaf.set(id, w); return w; };
   const order = ['W', 'R', 'V', 'S', 'O', 'I', 'T'], tot = order.reduce((s, b) => s + W(b, 0) + .7, 0); let a = A0;
@@ -59,7 +59,7 @@ const N = [], AT = new Map(), RIM = [], A0 = -Math.PI * 1.07, A1 = Math.PI * .07
     let ok = true; for (let i = 0; i < RIM.length; i++) for (let j = i + 1; j < RIM.length; j++) { const p = RIM[i], q = RIM[j]; if (Math.hypot(p.x - q.x, p.y - q.y) < FR * 2 + 30) { p.a -= .012; q.a += .012; ok = false; } } if (ok) break;
   }
   const pts = [...N.flatMap(n => [n.a0, (n.a0 + n.a1) / 2, n.a1].map(a => [Math.cos(a) * n.r1, Math.sin(a) * n.r1])), ...RIM.flatMap(m => [[m.x - FR, m.y - FR], [m.x + FR, m.y + FR]])], xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  BOX = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(R0, ...ys)];
+  EDGE = pts.slice(0, N.length * 3); BOX = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(R0, ...ys)];
 })();
 for (const m of RIM) { const im = new Image(); im.onload = () => { // one small round crop per face
   const [, cx, cy, r] = m.f, c = document.createElement('canvas'), R = r * im.naturalWidth; c.width = c.height = 320; const k = c.getContext('2d'); k.beginPath(); k.arc(160, 160, 160, 0, 7); k.clip();
@@ -144,7 +144,17 @@ const fanHit = (z, px, py) => {
   const r = Math.hypot(x, y); let a = Math.atan2(y, x); if (a > A1 + .02) a -= 2 * Math.PI;
   const n = N.find(n => r >= n.r0 && r <= n.r1 && a >= n.a0 && a <= n.a1); return n && { n, id: n.id, label: n.p ? [nm(n.p), span(n.p)].filter(Boolean).join(', ') : brFull(n.b) };
 };
-const fitFan = (z, ms = 1300) => { const [x0, y0, x1, y1] = BOX, small = z.W < 860, s = Math.min((z.W - 20) / (x1 - x0), (z.H - (small ? 330 : 120)) / (y1 - y0)), a = [(x0 + x1) / 2, (y0 + y1) / 2 + (small ? -10 : 26) / s, s]; ms ? z.fly(...a, ms) : z.center(...a); z.home = true; z.kick(); };
+const fitFan = (z, ms = 1300) => { const [x0, y0, x1, y1] = BOX, small = z.W <= 860, low = small && z.H <= 480, s = Math.min((z.W - 20) / (x1 - x0), (z.H - (low ? 80 : small ? 160 : 120)) / (y1 - y0)), a = [(x0 + x1) / 2, (y0 + y1) / 2 + (small ? -10 : 26) / s, s]; clear(z, a, low ? 70 : small ? 150 : 86); ms ? z.fly(...a, ms) : z.center(...a); z.home = true; z.kick(); };
+// moves, and if needed shrinks, the whole fan until no cell or portrait is under the title or the top buttons
+function clear(z, a, foot) {
+  const [x0, y0, x1, y1] = BOX, s0 = a[2], cx = a[0], cy = a[1], wall = [$('#hero'), $('#top')].filter(e => e.offsetWidth).map(e => [e.offsetLeft - 10, e.offsetTop - 10, e.offsetLeft + e.offsetWidth + 10, e.offsetTop + e.offsetHeight + 10]);
+  const hit = (X, Y, s) => wall.some(([l, t, r, b]) => RIM.some(m => { const x = X + m.x * s, y = Y + m.y * s; return Math.hypot(x - Math.max(l, Math.min(r, x)), y - Math.max(t, Math.min(b, y))) < (FR + 5) * s; }) || EDGE.some(([p, q]) => { const x = X + p * s, y = Y + q * s; return x > l && x < r && y > t && y < b; }));
+  for (let s = s0; s > s0 * .4; s *= .98) {
+    const X = z.W / 2 - cx * s, Y = z.H / 2 - cy * s, lx = 10 - x0 * s, hx = z.W - 10 - x1 * s, ly = 10 - y0 * s, hy = z.H - foot - y1 * s, at = []; if (hy < ly) continue;
+    for (let i = 0; i <= 24; i++) for (let j = 0; j <= 12; j++) { const x = lx + (hx - lx) * i / 24, y = ly + (hy - ly) * j / 12; at.push([x, y, Math.hypot(x - X, y - Y)]); }
+    const ok = [...(Y <= hy + 1 ? [[X, Y, 0]] : []), ...at.sort((p, q) => p[2] - q[2])].find(p => !hit(p[0], p[1], s)); if (ok) { a[0] = (z.W / 2 - ok[0]) / s; a[1] = (z.H / 2 - ok[1]) / s; a[2] = s; return; }
+  }
+}
 function flyTo(id, ms = 1700, tour) {
   const n = AT.get(id); if (!n) return; const am = (n.a0 + n.a1) / 2, rm = (n.r0 + n.r1) / 2, big = innerWidth > 860, s = Math.min(3, Math.max(1.1, (big ? 46 : 34) / Math.min(40, (n.a1 - n.a0) * rm) * 1.4));
   fan.fly(Math.cos(am) * rm + (big && !tour ? 205 / s : 0) * (he() ? -1 : 1), Math.sin(am) * rm + (big ? (tour ? 90 / s : 0) : fan.H * .27 / s), s, ms);
@@ -250,7 +260,7 @@ function setLang(l) {
   $('#hero h1').textContent = $('#brand').textContent = U('title'); $('#hero p').textContent = U('lead'); $('#hero .k1').textContent = U('key'); $('#hero .k2').textContent = U('key2');
   $$('#nav button').forEach(b => { b.textContent = U(b.dataset.v); }); $('#find').textContent = U('search'); $('#lang').textContent = U('other'); $('#lang').lang = he() ? 'en' : 'he'; const h = $('#home'); if (h) { h.textContent = U('back'); h.href = h.dataset[l]; }
   for (const [s, k] of [['in', 'zoomIn'], ['out', 'zoomOut'], ['fit', 'fit']]) { const b = $(`#ctl [data-a=${s}]`); b.setAttribute('aria-label', U(k)); b.title = U(k); } $('#fan').setAttribute('aria-label', U('title')); $('#map').setAttribute('aria-label', U('places'));
-  labelGo(); drawAlbum(); drawTl(); drawStory(); fan?.kick(); map?.kick(); if (wi >= 0) walk(wi); else shown?.();
+  labelGo(); drawAlbum(); drawTl(); drawStory(); if (fan?.home) fitFan(fan, 0); fan?.kick(); map?.kick(); if (wi >= 0) walk(wi); else shown?.();
 }
 
 /* search */
@@ -290,5 +300,5 @@ fan = zoomer($('#fan'), { draw: drawFan, fit: fitFan, min: z => Math.min(z.W, z.
 recolor(); setLang(lang); new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', recolor);
 if (location.hash) { grow = 1; route(); } else go('tree', false);
 const bloom = () => { if (grow >= 1) return; const t0 = performance.now(), f = now => { grow = clamp((now - t0) / 2300); fan.kick(); if (grow < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); setTimeout(() => { grow = 1; fan.kick(); }, 2600); };
-Promise.race([document.fonts?.load(`500 20px ${SERIF}`, 'Aא'), new Promise(r => setTimeout(r, 900))]).catch(() => {}).then(() => { wide.clear(); bloom(); }); document.fonts?.ready.then(() => { wide.clear(); fan.kick(); });
+Promise.race([document.fonts?.load(`500 20px ${SERIF}`, 'Aא'), new Promise(r => setTimeout(r, 900))]).catch(() => {}).then(() => { wide.clear(); bloom(); }); document.fonts?.ready.then(() => { wide.clear(); if (fan.home) fitFan(fan, 0); fan.kick(); });
 })();
