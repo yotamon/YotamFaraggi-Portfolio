@@ -9,7 +9,6 @@ import {
   portfolioShowcaseSlugs,
 } from '@/lib/portfolio-showcase';
 import ProjectShowcase from '../../portfolio/[slug]/ProjectShowcase';
-import '../../portfolio/[slug]/project-showcase.css';
 import { siteUrl as configuredSiteUrl } from '@/config/site';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -46,11 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * Reuse the FIVE ORIGINAL bespoke visual stories rather than rendering the same
- * generic case-study template for every project. Shared data and behavior stay
- * consistent; each project's layout, narrative, media and color direction don't.
- */
+/** Every project has its own story component; this route only adds metadata and shared data. */
 export default async function PersonalProjectCaseStudy({ params }: Props) {
   const { locale, slug } = await params;
   const language = locale === 'he' ? 'he' : 'en';

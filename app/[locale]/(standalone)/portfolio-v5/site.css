@@ -138,13 +138,16 @@
 a:hover > .yf-stage .yf-shot--main { transform: translate3d(-1.2%, -1.2%, 0); }
 .yf-stage[data-stage="starlinker"] { --stage: #2a2450; }
 .yf-stage[data-stage="starlinker"] .yf-shot--main { left: 6%; top: 9%; width: 88%; aspect-ratio: 1.355; }
-.yf-stage[data-stage="pileheads"] { --stage: #ecc98d; }
+/* The screenshot has wide margins; closer in, the graph is readable at preview size. */
+.yf-stage[data-stage="starlinker"] .yf-shot--main img { transform: scale(1.35); transform-origin: 27% 8%; }
+.yf-stage[data-stage="pileheads"] { --stage: #ce302d; }
 .yf-stage[data-stage="pileheads"] .yf-shot--main { left: 6%; width: 84%; aspect-ratio: 1.55; }
 .yf-stage[data-stage="pileheads"] .yf-shot--extra-1 { right: 5%; bottom: 6%; width: 25%; aspect-ratio: .8; transform: rotate(5deg); }
-.yf-stage[data-stage="rightflow"] { --stage: #b9d3f2; }
+.yf-stage[data-stage="rightflow"] { --stage: #1d4a3f; }
 .yf-stage[data-stage="rightflow"] .yf-shot--main { width: 122%; }
 /* Hebrew captures read from the right, so they bleed off the left edge instead. */
 .yf-page[dir="rtl"] .yf-stage:is([data-stage="rightflow"], [data-stage="cartshift-studio"]) .yf-shot--main { left: auto; right: 8%; }
+.yf-stage[data-stage="cartshift-studio"] { --stage: #052b36; }
 .yf-stage[data-stage="wakemyway"] { --stage: #f7b799; }
 .yf-stage[data-stage="wakemyway"] .yf-shot { top: 12%; width: 25%; aspect-ratio: 393 / 852; border: 5px solid #1c1720; border-radius: 22px; }
 .yf-stage[data-stage="wakemyway"] .yf-shot--main { left: 37.5%; top: 7%; }

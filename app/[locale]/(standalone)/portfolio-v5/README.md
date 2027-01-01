@@ -22,3 +22,7 @@ The shared pieces behind Home, Work, Experience, About, Contact and the case stu
 ## Browser checks
 
 `PORTFOLIO_V5_BASE_URL=http://localhost:3000 pnpm qa:portfolio-v5` runs on demand against a running server.
+
+Case studies live in `portfolio/[slug]/stories/`: one server component and one stylesheet per
+project, with small client components for the demos. `parts.tsx` and `story.css` hold what they
+share. Each demo sets `data-interactive-proof` and `data-proof-state`, which the browser QA reads.

@@ -5,7 +5,6 @@ import { setRequestLocale } from 'next-intl/server';
 import cvMessages from '@/messages/src/en/cv.json';
 import { routing } from '@/i18n/routing';
 import ProjectShowcase from './ProjectShowcase';
-import './project-showcase.css';
 import { siteUrl as configuredSiteUrl } from '@/config/site';
 import {
   getNextPortfolioShowcase,
