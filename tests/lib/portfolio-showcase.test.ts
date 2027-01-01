@@ -52,7 +52,6 @@ describe('personal portfolio showcase data', () => {
     const ensemblis = getPortfolioShowcases('en').find(project => project.slug === 'ensemblis');
     expect(ensemblis?.hero?.src).toBe('/images/cv/portfolio/ensemblis-editorial.svg');
     expect(ensemblis?.hero?.alt).toContain('not a product screenshot');
-    expect(ensemblis?.status).toBe('Product in development');
   });
 
   it('exposes PILEHEADS as a playable project with honest playtest status and tabletop evidence', () => {
@@ -80,8 +79,9 @@ describe('personal portfolio showcase data', () => {
     expect(getPortfolioShowcases('en').find(project => project.slug === 'cartshift-studio')?.repositoryUrl).toBeUndefined();
   });
 
-  it('keeps in-development work explicit', () => {
+  it('links Ensemblis to its site here and keeps its private beta explicit', () => {
     const ensemblis = getPortfolioShowcases('en').find(project => project.slug === 'ensemblis');
-    expect(ensemblis?.status).toBe('Product in development');
+    expect(ensemblis?.status).toBe('Private beta');
+    expect(ensemblis?.liveUrl).toMatch(/\/ensemblis$/);
   });
 });

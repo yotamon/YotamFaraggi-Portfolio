@@ -3,7 +3,7 @@ import RecordPlayer from './RecordPlayer';
 import ReleaseScrubber from './ReleaseScrubber';
 import './ensemblis.css';
 
-/** Ensemblis: a record sleeve for a product that isn't out yet, and says so. */
+/** Ensemblis: a record sleeve for a product in private beta, with its public site one click away. */
 export default function EnsemblisStory({ project, he }: StoryProps) {
   const l = pick(he);
   return (
@@ -13,17 +13,18 @@ export default function EnsemblisStory({ project, he }: StoryProps) {
           <div>
             <h1>{l('The song is finished. Now comes the work.', 'השיר גמור. עכשיו מתחילה העבודה.')}</h1>
             <p className="st-lead">{l(
-              'Ensemblis is the place where an independent artist can run everything that happens after the last mix: the release, the content, the press, the ads and the distribution. It’s in development, and this page shows the thinking behind it.',
-              'Ensemblis הוא המקום שבו אמן עצמאי מנהל את כל מה שקורה אחרי המיקס האחרון: הריליס, התוכן, התקשורת, הפרסום וההפצה. הוא בפיתוח, והעמוד הזה מראה את החשיבה שמאחוריו.',
+              'Ensemblis is the place where an independent artist can run everything that happens after the last mix: the release, the content, the press, the ads and the distribution. The site is open to everyone. The product itself is in private beta.',
+              'Ensemblis הוא המקום שבו אמן עצמאי מנהל את כל מה שקורה אחרי המיקס האחרון: הריליס, התוכן, התקשורת, הפרסום וההפצה. האתר פתוח לכולם, והמערכת עצמה בבטא סגורה.',
             )}</p>
+            <a className="en-button" href={project.liveUrl} target="_blank" rel="noreferrer">{l('Visit the Ensemblis site', 'לאתר של Ensemblis')}</a>
           </div>
-          <RecordPlayer play={l('Play', 'נגן')} pause={l('Pause', 'עצור')} title="Ensemblis" artist={l('In development', 'בפיתוח')} />
+          <RecordPlayer play={l('Play', 'נגן')} pause={l('Pause', 'עצור')} title="Ensemblis" artist={l('Private beta', 'בטא סגורה')} />
         </div>
       </section>
 
       <Facts project={project} he={he}
         role={l('Founder. Concept, product design, AI workflows and full-stack engineering.', 'מייסד. קונספט, עיצוב מוצר, תהליכי AI ופיתוח מלא.')}
-        status={l('Product in development. There is no public version yet, so everything drawn here is concept artwork.', 'מוצר בפיתוח. עוד אין גרסה ציבורית, ולכן כל מה שמצויר כאן הוא איור קונספט.')} />
+        status={l('Private beta. The site is public and the product needs an account. The drawings on this page are concept artwork.', 'בטא סגורה. האתר פתוח, והכניסה למערכת דורשת חשבון. האיורים בעמוד הזה הם קונספט.')} />
 
       <section className="en-sides">
         <div className="st-wrap">
@@ -80,7 +81,7 @@ export default function EnsemblisStory({ project, he }: StoryProps) {
         </div>
       </section>
 
-      <Decisions he={he} title={l('What I’ve decided before launch', 'מה החלטתי עוד לפני ההשקה')} items={[
+      <Decisions he={he} title={l('What I’ve decided before opening it up', 'מה החלטתי עוד לפני הפתיחה לכולם')} items={[
         {
           title: l('AI does the preparation, not the art', 'ה-AI עושה את ההכנות, לא את האמנות'),
           body: l('Artists don’t need a machine to write their song. They need the other forty tasks to stop eating the week. Drafts, checklists and metadata are fair game.', 'אמנים לא צריכים מכונה שתכתוב להם את השיר. הם צריכים שארבעים המשימות האחרות יפסיקו לאכול להם את השבוע. טיוטות, רשימות ומטא-דאטה הם המקום הנכון.'),
@@ -92,9 +93,9 @@ export default function EnsemblisStory({ project, he }: StoryProps) {
           price: l('artists who only want a scheduler will find it heavy.', 'מי שרוצה רק לתזמן פוסטים ירגיש שזה כבד.'),
         },
         {
-          title: l('I show it when it’s ready', 'אני מראה את זה כשזה מוכן'),
-          body: l('There are no fake screenshots or user numbers here. I’m happy to walk through the working state, the product model and the open questions in a conversation.', 'אין כאן צילומי מסך מזויפים או מספרי משתמשים. בשיחה אשמח לעבור על המצב הנוכחי, על מודל המוצר ועל השאלות הפתוחות.'),
-          price: l('this page is shorter on proof than the others.', 'בעמוד הזה יש פחות הוכחות מאשר באחרים.'),
+          title: l('The site is open, the product isn’t yet', 'האתר פתוח, המערכת עוד לא'),
+          body: l('The site plays a real released song and says plainly which analysis is illustrative. There are no invented user numbers. I’m happy to sign in and walk through the working product in a conversation.', 'באתר מתנגן שיר אמיתי שכבר יצא, וכתוב בו במפורש איזה ניתוח הוא להמחשה. אין בו מספרי משתמשים מומצאים. בשיחה אשמח להתחבר ולעבור יחד על המערכת עצמה.'),
+          price: l('you have to ask me for the full tour.', 'כדי לראות הכול צריך לבקש ממני סיור.'),
         },
       ]} />
     </>
