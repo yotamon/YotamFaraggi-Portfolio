@@ -11,6 +11,10 @@ const withNextIntl = createNextIntlPlugin();
 const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const basePath = rawBasePath === '/' ? '' : rawBasePath.replace(/\/$/, '');
 
+// Ensemblis is a separate app (yotamon/Atlas-Irwin) shown here under /ensemblis.
+// /ensemblis-static carries its build files. See docs/HOSTING.md.
+const ensemblisOrigin = (process.env.ENSEMBLIS_ORIGIN || 'https://atlasirwin.com').replace(/\/$/, '');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   ...(basePath ? { basePath } : {}),
@@ -61,6 +65,13 @@ const nextConfig = {
       { source: '/he/portfolio/:slug', destination: '/he/work/:slug', permanent: true },
       { source: '/portfolio/:slug', destination: '/work/:slug', permanent: true },
     ];
+  },
+
+  async rewrites() {
+    return ['ensemblis', 'ensemblis-static'].flatMap(prefix => [
+      { source: `/${prefix}`, destination: `${ensemblisOrigin}/${prefix}` },
+      { source: `/${prefix}/:path*`, destination: `${ensemblisOrigin}/${prefix}/:path*` },
+    ]);
   },
 
   async headers() {

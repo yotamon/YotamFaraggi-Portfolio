@@ -42,6 +42,14 @@ Defaults (both unset) preserve today's production URLs
 (`https://cart-shift.com`, no base path), so a first deployment is
 canonical-identical to the current site.
 
+## Ensemblis under /ensemblis
+
+`/ensemblis` and `/ensemblis-static` are rewritten to the Ensemblis app, which
+is deployed from `yotamon/Atlas-Irwin` and answers on `https://atlasirwin.com`.
+Set `ENSEMBLIS_ORIGIN` to proxy another instance, such as a local one. The
+value is read at build time. Studio stays on its own host behind its login:
+`/ensemblis/studio/*` redirects there.
+
 ## Deployment notes (Phase 9+, owner approval required)
 
 - Create a dedicated Vercel project from this repo; no plan upgrade.

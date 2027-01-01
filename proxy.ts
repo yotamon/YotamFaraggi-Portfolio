@@ -36,6 +36,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Served by the Ensemblis app through the rewrites in next.config.mjs.
+  if (unbased === '/ensemblis' || unbased.startsWith('/ensemblis/')) {
+    return NextResponse.next();
+  }
+
   // Share images keep their locale segment. Stripping it, as page URLs do, sends link
   // previews into a redirect loop, so LinkedIn and others would show no image.
   if (/^\/(?:en|he)\/(?:.+\/)?(?:opengraph|twitter)-image/.test(unbased)) {
