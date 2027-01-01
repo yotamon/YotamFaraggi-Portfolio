@@ -1,0 +1,53 @@
+[data-project="faraggi-family"] {
+  --bg: #2b1a1d; --fg: #f7e9dc; --soft: #ceb3a6; --rule: #f7e9dc2e; --hot: #f0935f;
+  --display: var(--f-frank), Georgia, serif; --body: var(--f-frank), Georgia, serif;
+  font-size: 19px;
+}
+[data-project="faraggi-family"] > :where(section) h1 { font-size: clamp(3rem, 6.5vw, 6.5rem); font-weight: 400; line-height: 1; letter-spacing: -.03em; }
+[data-project="faraggi-family"] > :where(section) h2 { font-size: clamp(2.4rem, 5vw, 4.9rem); font-weight: 400; line-height: 1.02; letter-spacing: -.025em; }
+[data-project="faraggi-family"] > :where(section) h3 { font-weight: 500; }
+[data-project="faraggi-family"][dir="rtl"] > :where(section) :is(h1, h2) { letter-spacing: -.015em; }
+[data-project="faraggi-family"] figcaption { font-size: 1.02rem; }
+.fa-hero { overflow: hidden; }
+.fa-hero .st-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 48px clamp(36px, 5vw, 84px); min-height: min(calc(100svh - 72px), 900px); padding-block: 44px 72px; }
+.fa-hero .st-lead { margin-top: 28px; }
+.fa-button { display: inline-flex; align-items: center; min-height: 54px; margin-top: 30px; padding: 12px 28px; background: #f0935f; color: #2b1a1d; font-weight: 600; }
+.fa-button:hover { background: #f7e9dc; }
+.fa-photo { position: relative; }
+.fa-photo > span { position: relative; display: block; padding: 9px; background: #efdcc5; box-shadow: 0 26px 44px -18px #000b; }
+.fa-photo img { display: block; width: 100%; height: auto; }
+.fa-photo > span::before, .fa-photo > span::after { content: ''; position: absolute; width: 46px; height: 46px; background: #130b0d; }
+.fa-photo > span::before { top: -7px; left: -7px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.fa-photo > span::after { bottom: -7px; right: -7px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.fa-spread { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(20px, 2.6vw, 42px); align-items: start; }
+.fa-spread .fa-photo:first-child { transform: rotate(-2.2deg); }
+.fa-spread .fa-photo:last-child { margin-top: 27%; transform: rotate(1.8deg); }
+.fa-line { padding-block: var(--space); background: #f0935f; color: #2b1a1d; --soft: #5b2b1b; --hot: #2b1a1d; }
+.fa-line .st-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 52px clamp(40px, 7vw, 120px); }
+.fa-line .st-wrap > div { position: sticky; top: 110px; align-self: start; }
+.fa-line .st-lead { margin-top: 24px; }
+.fa-line li { position: relative; padding-inline-start: 62px; padding-bottom: 42px; }
+.fa-line li::before { content: ''; position: absolute; top: 4px; inset-inline-start: 0; z-index: 1; width: 26px; height: 26px; border-radius: 50%; background: #2b1a1d; }
+/* The thread runs down to the child, so it takes the child's certainty. */
+.fa-line li::after { content: ''; position: absolute; top: 4px; bottom: -4px; inset-inline-start: 11px; border-inline-start: 4px solid #2b1a1d; }
+.fa-line li:has(+ [data-sure="likely"])::after { border-inline-start-style: dashed; }
+.fa-line li:has(+ [data-sure="inferred"])::after { border-inline-start-style: dotted; }
+.fa-line li:last-child { padding-bottom: 0; }
+.fa-line li:last-child::after { display: none; }
+.fa-line h3 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; }
+.fa-line .fa-when { margin-block: 6px 8px; font-weight: 500; }
+.fa-line .fa-sure { margin-top: 4px; font-size: 1rem; color: var(--soft); }
+.fa-tree { padding-block: var(--space); }
+.fa-tree .st-shot { background: #fff; box-shadow: 0 34px 70px -30px #000c; }
+.fa-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); margin-top: clamp(48px, 6vw, 90px); }
+.fa-album { padding-block: 0 var(--space); }
+.fa-album .st-lead { margin-top: 22px; }
+.fa-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 3.4vw, 56px); align-items: start; margin-block: clamp(44px, 5vw, 76px) 44px; }
+.fa-row .fa-photo:nth-child(even) { margin-top: 56px; }
+.fa-row .fa-photo:nth-child(1) { transform: rotate(-1.4deg); } .fa-row .fa-photo:nth-child(3) { transform: rotate(1.1deg); }
+[data-project="faraggi-family"] .st-decisions { background: #efdcc5; color: #2b1a1d; --fg: #2b1a1d; --soft: #6d4a3d; --rule: #2b1a1d33; --hot: #9a3f12; }
+@media (max-width: 860px) {
+  .fa-hero .st-wrap, .fa-line .st-wrap, .fa-pair { grid-template-columns: minmax(0, 1fr); }
+  .fa-line .st-wrap > div { position: static; }
+  .fa-row { grid-template-columns: 1fr 1fr; }
+}

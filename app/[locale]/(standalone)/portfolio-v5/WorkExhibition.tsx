@@ -6,12 +6,12 @@ import { translations, type PortfolioV5Locale } from './v5-copy';
 type Props = { projects: PortfolioShowcaseProject[]; locale: PortfolioV5Locale };
 
 const editorialCopy: Record<string, { en: string; he: string }> = {
-  starlinker: { en: 'Make the connections visible.', he: 'להפוך את הקשרים לגלויים.' },
-  pileheads: { en: 'The card table, reinvented for the browser.', he: 'שולחן הקלפים, מחדש בדפדפן.' },
-  rightflow: { en: 'From document chaos to explainable decisions.', he: 'מערימות מסמכים להחלטות שאפשר להסביר.' },
-  wakemyway: { en: 'A better beginning to the day.', he: 'התחלה טובה יותר ליום.' },
-  'cartshift-studio': { en: 'The infrastructure behind a working studio.', he: 'התשתית שמפעילה סטודיו אמיתי.' },
-  ensemblis: { en: 'An operating system for the independent artist.', he: 'מערכת הפעלה לאמן העצמאי.' },
+  starlinker: { en: 'Lists keep the items. This keeps the reasons.', he: 'רשימות שומרות את הפריטים. כאן נשמרות הסיבות.' },
+  pileheads: { en: 'Good cards. Bad decisions.', he: 'קלפים טובים. החלטות רעות.' },
+  rightflow: { en: 'Is your employer paying you correctly?', he: 'המעסיק שלך משלם לך נכון?' },
+  wakemyway: { en: 'Hearing the alarm is the easy part.', he: 'לשמוע את השעון זה החלק הקל.' },
+  'cartshift-studio': { en: 'The studio runs on software I built for it.', he: 'הסטודיו עובד על התוכנה שבניתי לו.' },
+  ensemblis: { en: 'The song is finished. Now comes the work.', he: 'השיר גמור. עכשיו מתחילה העבודה.' },
   'faraggi-family': { en: 'Eight generations you can fly through.', he: 'שמונה דורות שאפשר לטוס בהם.' },
 };
 

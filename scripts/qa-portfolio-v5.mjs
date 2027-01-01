@@ -32,6 +32,8 @@ const cases = [
   { locale: 'en', page: 'work/rightflow', width: 390, height: 844, mobile: true },
   { locale: 'he', page: 'work/cartshift-studio', width: 1440, height: 900, mobile: false },
   { locale: 'he', page: 'work/ensemblis', width: 390, height: 844, mobile: true },
+  { locale: 'en', page: 'work/faraggi-family', width: 390, height: 844, mobile: true },
+  { locale: 'he', page: 'work/faraggi-family', width: 1440, height: 900, mobile: false },
   { locale: 'en', page: 'experience', width: 390, height: 844, mobile: true },
   { locale: 'en', page: 'experience', width: 1440, height: 900, mobile: false },
   { locale: 'en', page: 'about', width: 390, height: 844, mobile: true },
@@ -104,22 +106,15 @@ async function main() {
           assert(await page.$('main[data-project] img'), name + ': project visual missing');
           assert((await page.$$('main[data-project] > section')).length >= 4, name + ': incomplete unique story sections');
           assert(!(await page.$('.v5-case-study')), name + ': generic replacement template should not render');
-          if (['rightflow', 'wakemyway', 'cartshift-studio', 'ensemblis'].includes(storySlug)) {
+          if (storySlug !== 'faraggi-family') {
+            // Every illustration publishes its state, so one check covers all of them.
             const proof = '[data-interactive-proof="' + storySlug + '"]';
             assert(await page.$(proof), name + ': missing interactive illustration');
+            const before = await page.$eval(proof, node => node.dataset.proofState);
+            await page.$eval(proof + ' [data-proof-action]', node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
             await page.click(proof + ' [data-proof-action]');
-            if (storySlug === 'rightflow') assert(await page.$(proof + ' [data-proof-action]:disabled'), name + ': comparison did not run');
-            if (storySlug === 'wakemyway') assert(await page.$(proof + ' [data-proof-action][aria-pressed="true"]'), name + ': network switch failed');
-            if (storySlug === 'cartshift-studio') assert(await page.$(proof + ' li:nth-child(2)[aria-current="step"]'), name + ': workflow did not advance');
-            if (storySlug === 'ensemblis') assert(await page.$(proof + ' [role="progressbar"][aria-valuenow="1"]'), name + ': checklist progress failed');
-          }
-          if (storySlug === 'starlinker') {
-            await page.click('[data-interactive-proof="starlinker"] button:nth-child(2)');
-            assert(await page.waitForSelector('[data-interactive-proof="starlinker"] button:nth-child(2)[aria-pressed="true"]'), name + ': graph illustration failed');
-          }
-          if (storySlug === 'pileheads') {
-            await page.click('[data-interactive-proof="pileheads"] [data-proof-action]');
-            assert(await page.$('[data-interactive-proof="pileheads"] [data-proof-action]:disabled'), name + ': rule illustration failed');
+            await page.waitForFunction((selector, old) => document.querySelector(selector)?.dataset.proofState !== old, {}, proof, before)
+              .catch(() => { throw new Error(name + ': interactive illustration did not react'); });
           }
         }
         if (test.page === 'about') {
@@ -150,7 +145,7 @@ async function main() {
           await page.waitForSelector('#yf-title', { visible: true });
           assert(await page.$('a[href$="/work"]'), name + ': missing work link');
           assert(await page.$('a[href$="/about"]'), name + ': missing about link');
-          assert((await page.$$('.yf-project, .yf-more li')).length === 6, name + ': expected six projects');
+          assert((await page.$$('.yf-project, .yf-more li')).length === 7, name + ': expected seven projects');
           assert((await page.$$('.yf-project .yf-shot--main img')).length === 3, name + ': missing product previews');
           assert(await page.$('a[href$="/work/starlinker"]'), name + ': missing canonical case study link');
           // Regression: global heading colors must never disappear against

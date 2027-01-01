@@ -1,0 +1,62 @@
+/* What all case studies share: page width, facts, decisions, screenshots and the link onward.
+   Each story sets its own tokens (--bg, --fg, --soft, --rule, --hot) and its own type. */
+.st { --pad: clamp(20px, 5vw, 72px); --space: clamp(88px, 11vw, 168px); overflow-x: clip; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.st > :where(section) :is(h1, h2, h3) { margin: 0; color: inherit; font-family: var(--display, var(--body)); text-wrap: balance; }
+.st > :where(section) :where(p, ul, ol, dl, dd, figure) { margin: 0; }
+.st > :where(section) :where(ul, ol) { padding: 0; list-style: none; }
+.st > :where(section) p { text-wrap: pretty; }
+.st [id] { scroll-margin-top: 84px; }
+.st ::selection { background: var(--hot); color: var(--bg); }
+.st :focus-visible { outline: 3px solid var(--hot); outline-offset: 4px; }
+.st-wrap { width: min(100% - 2 * var(--pad), 1360px); margin-inline: auto; }
+.st > section { position: relative; }
+.st-lead { max-width: 58ch; font-size: clamp(1.1rem, 1.45vw, 1.32rem); line-height: 1.55; }
+.st figcaption { margin-top: 14px; max-width: 70ch; font-size: .95rem; line-height: 1.5; color: var(--soft); }
+.st-note { font-size: .95rem; color: var(--soft); }
+
+/* The site header takes on each story's colors. */
+.st .yf-header { --paper: var(--bar, var(--bg)); --ink: var(--bar-fg, var(--fg)); --violet: var(--bar-hot, var(--hot)); color: var(--ink); font-family: var(--font-outfit), system-ui, sans-serif; font-size: 17px; }
+.st[dir="rtl"] .yf-header { font-family: var(--font-rubik), system-ui, sans-serif; }
+.st .yf-header .yf-button--small { color: var(--paper); }
+.st .yf-menu { --ink: #1f2036; color: #fff; }
+
+.st-facts { border-block: 1px solid var(--rule); }
+.st-facts .st-wrap { padding-block: clamp(30px, 4vw, 52px); }
+.st-facts dl { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 28px clamp(28px, 4vw, 72px); }
+.st-facts dt { font-weight: 600; }
+.st-facts dd { margin-top: 6px; color: var(--soft); }
+.st-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; }
+.st-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--hot); }
+.st-links a:hover { text-underline-offset: 9px; }
+
+.st-decisions { padding-block: var(--space); }
+.st-decisions h2 { max-width: 20ch; }
+.st-decisions ul { margin-top: clamp(40px, 5vw, 72px); }
+.st-decisions li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px clamp(32px, 6vw, 110px); padding-block: clamp(28px, 3.4vw, 46px); border-top: 1px solid var(--rule); }
+.st > .st-decisions h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.15; }
+.st-decisions li p { max-width: 58ch; }
+.st .st-price { margin-top: 14px; color: var(--soft); }
+.st-price strong { color: var(--fg); font-weight: 600; }
+
+.st-shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.st-shot img { display: block; width: 100%; height: auto; }
+.st-lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #08090dF2; }
+.st-lightbox::backdrop { background: #08090d; }
+.st-lightbox-stage { display: grid; place-items: center; width: 100%; height: 100%; padding: 20px; }
+.st-lightbox img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 40px); object-fit: contain; }
+.st-lightbox-close { position: absolute; z-index: 1; top: 16px; inset-inline-end: 16px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #111; }
+
+.st-next { padding-block: clamp(64px, 8vw, 120px); background: #15162a; color: #fff; }
+.st-next a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 36px clamp(32px, 6vw, 96px); }
+.st-next .st-wrap h2 { margin-top: 8px; font-size: clamp(2.5rem, 5.6vw, 5.2rem); font-weight: 650; line-height: 1; letter-spacing: -.035em; }
+.st-next .st-wrap p { color: #c9c7dc; }
+.st-next .st-wrap .st-next-summary { margin-top: 20px; max-width: 46ch; }
+.st-next a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 10px; }
+.st-next :focus-visible { outline-color: #8fe3c6; }
+
+@media (max-width: 860px) {
+  .st-facts dl, .st-decisions li, .st-next a { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st *, .st *::before, .st *::after { animation: none !important; transition: none !important; }
+}

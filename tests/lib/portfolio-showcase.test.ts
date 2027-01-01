@@ -60,7 +60,7 @@ describe('personal portfolio showcase data', () => {
     expect(project?.status).toBe('Active playtest product');
     expect(project?.liveUrl).toBe('https://pileheads.com/play');
     expect(project?.repositoryUrl).toBe('https://github.com/CartShift/pileheads');
-    expect(project?.hero?.src).toContain('pileheads-tabletop.webp');
+    expect(project?.hero?.src).toContain('pileheads-table.webp');
     expect(project?.gallery.some(media => media.src.endsWith('/pileheads-deck.webp'))).toBe(true);
     expect(project?.summary).toContain('58-card');
     expect(getPortfolioShowcases('he').find(item => item.slug === 'pileheads')?.summary).toContain('58');
@@ -74,6 +74,10 @@ describe('personal portfolio showcase data', () => {
         }
       }
     }
+  });
+
+  it('does not send recruiters to a private CartShift repository', () => {
+    expect(getPortfolioShowcases('en').find(project => project.slug === 'cartshift-studio')?.repositoryUrl).toBeUndefined();
   });
 
   it('keeps in-development work explicit', () => {
